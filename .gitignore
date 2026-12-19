@@ -2,9 +2,7 @@
 packs
 extras
 macros
-.agents
 .mcp.json
-AGENTS.md
 *.code-workspace
 node_modules
 test-reports
