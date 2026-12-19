@@ -10,10 +10,10 @@ Primary sources:
 - Official [Foundry v14 — `ItemData`](https://foundryvtt.com/api/v14/interfaces/foundry.documents.types.ItemData.html) API.
 - Official [Foundry v14 — `BaseItem`](https://foundryvtt.com/api/v14/classes/foundry.documents.BaseItem.html) API.
 - dnd5e code [`release-6.1.2`](https://github.com/foundryvtt/dnd5e/tree/release-6.1.2).
-- Real project exports in [`jsons-reference/`](../../../jsons-reference/), cited in this memory through examples for `pokedex`, `poke-ball`, `pokemon-type`, `pokemon-ability`, and `pokemon-move`.
-
-The cited exports are historical examples from Foundry **14.370** and dnd5e
-**6.0.6**; they are not used as the definition of the current schema.
+The project item examples examined for this memory — `pokedex`, `poke-ball`,
+`pokemon-type`, `pokemon-ability`, and `pokemon-move` — are historical examples
+from Foundry **14.370** and dnd5e **6.0.6**; they are not used as the definition
+of the current schema.
 
 ## General model
 
@@ -71,7 +71,7 @@ changes according to `type`.
 - `renown` exists since dnd5e 6.1.0; it is recognized as a type but remains
   deferred outside the current scope of Pokémon5e
   ([model](https://github.com/foundryvtt/dnd5e/blob/release-6.1.2/module/data/item/renown.mjs)).
-- `img` accepts system, module, or user paths and compatible URLs. Exports use
+- `img` accepts system, module, or user paths and compatible URLs. Project examples use
   `feature.svg`, `consumable.svg`, `tool.svg`, and `weapon.svg`; `""` is an
   empty representation, not necessarily valid for the UI. A real image or the
   model default value is preferable.
@@ -109,7 +109,7 @@ Do not place translation keys, translatable paths, `catalogVersion`,
 ### `_stats`
 
 Foundry generates `_stats`; it should not be written manually in JSON sources:
-the following block reflects the versions of the historical exports
+the following block reflects the versions of the historical examples examined
 (14.370 and 6.0.6), not the versions of the schema described above.
 
 ```json
@@ -241,8 +241,8 @@ Specific types and structures:
 
 - `attack`/`damage` are used for weapons and attacks.
 - `check` may be `{ "associated": [], "dc": {}, "visible": true }`; it is used
-  for ability, tool, or attribute checks. It is a real example from
-  `fvtt-Item-pokedex...json`.
+  for ability, tool, or attribute checks. It is a real example from a project
+  `pokedex` item.
 - `heal` uses damage data, for example
   `{ "number": 1, "denomination": "d8", "bonus": "" }` in `healing`.
 - `save` uses `{ "ability": [], "bonus": "", "dc": {}, "visible": true }`.

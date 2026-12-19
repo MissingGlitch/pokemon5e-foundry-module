@@ -13,10 +13,9 @@ Sources:
   [`PrototypeToken`](https://foundryvtt.com/api/v14/classes/foundry.data.PrototypeToken.html).
 - dnd5e models in
   [`module/data/actor/`](https://github.com/foundryvtt/dnd5e/tree/release-6.1.2/module/data/actor).
-- Real exports in [`jsons-reference/`](../../../jsons-reference/).
-
-The three local Actors (Charizard, Magikarp, and Pikachu) are `npc` documents,
-exported with Foundry 14.370 and dnd5e 6.0.6; they are historical examples.
+The three local Actor examples examined for this memory (Charizard, Magikarp,
+and Pikachu) are `npc` documents exported with Foundry 14.370 and dnd5e 6.0.6;
+they are historical examples.
 This memory distinguishes the core schema, dnd5e models, derived values,
 embedded documents, and translatable text for the versions indicated above.
 
@@ -282,7 +281,7 @@ not translated. Numeric and configuration values are also not translated.
 
 #### `npc`
 
-It is the model used by the three local JSON files. It adds expended HD, HP
+It is the model used by the three local Actor examples examined. It adds expended HD, HP
 and death, the HP formula, price, spell level, type/habitat/CR/treasure,
 legendary action and resistance resources, lair, and important traits.
 
@@ -437,12 +436,6 @@ collections, names as keys, and `semanticId`. They are useful for testing IDs,
 names, and flags, but not the complete schema. To test Actor translation,
 add a real NPC `system`, biography, at least one embedded Item, optionally an
 Active Effect, and a real or generated `prototypeToken`.
-
-Local references:
-
-- [`fvtt-Actor-charizard-NEFF5Jdro5TPZlNt.json`](../../../jsons-reference/from-v14.370/fvtt-Actor-charizard-NEFF5Jdro5TPZlNt.json)
-- [`fvtt-Actor-magikarp-cn9hGlY8uiaeV81p.json`](../../../jsons-reference/from-v14.370/fvtt-Actor-magikarp-cn9hGlY8uiaeV81p.json)
-- [`fvtt-Actor-pikachu-o2I7jJxnKTO6TvTt.json`](../../../jsons-reference/from-v14.370/fvtt-Actor-pikachu-o2I7jJxnKTO6TvTt.json)
 
 ## Confidence, limitations, and pending verification
 

@@ -18,11 +18,9 @@ Sources:
   `journal-entry-page.mjs`, and `journal-entry-category.mjs`.
 - dnd5e:
   [`module/data/journal/`](https://github.com/foundryvtt/dnd5e/tree/release-6.1.2/module/data/journal).
-- Local export:
-  [`fvtt-JournalEntry-example-journal-entry-sc9kYXLM8kpuNptC.json`](../../../jsons-reference/from-v14.370/fvtt-JournalEntry-example-journal-entry-sc9kYXLM8kpuNptC.json).
-
-The real export is a historical example from Foundry 14.370 and dnd5e 6.0.6,
-with `text`, `image`, `pdf`, `rule`, and `video` pages.
+The real JournalEntry example examined for this memory is a historical example
+from Foundry 14.370 and dnd5e 6.0.6, with `text`, `image`, `pdf`, `rule`, and
+`video` pages.
 
 ## General model
 
