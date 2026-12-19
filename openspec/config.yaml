@@ -1,0 +1,39 @@
+schema: spec-driven
+
+# Project context (optional)
+# Add only constraints that should guide OpenSpec artifacts and workflows.
+# Include constraints an agent cannot infer by reading the code.
+# Keep general project documentation and discoverable codebase facts out.
+# Example:
+#   context: |
+#     Designs and tasks must cover Windows, macOS, and Linux
+#     Write all artifacts in Spanish
+context: |
+    Write every Markdown file under openspec/ entirely in English, regardless of the language used in the user's prompt or conversation.
+    Do not include Spanish text in OpenSpec Markdown artifacts.
+    On Windows, invoke OpenSpec through `openspec.cmd` for direct commands. The `openspec.ps1` launcher may fail because PowerShell execution policies disable scripts.
+    Follow test-driven development when practical: write a focused failing Vitest test first, implement only enough to make it pass, then run the smallest relevant test command. Prefer small vertical slices through public seams and keep Foundry browser/integration checks separate from unit tests.
+    Code rules (per AGENTS.md): use JavaScript only (no TypeScript), organize new capabilities under `src/features/<feature-name>/`, start every source file with a brief purpose comment, and document every named function (exported and internal helpers), configuration object, and non-obvious public interface with JSDoc.
+    `packs/` contains LevelDB databases compiled from `packs-source/` with the Foundry VTT CLI; they are gitignored and must never be committed or uploaded. Opening Foundry may rewrite LevelDB maintenance files (`LOG`, `LOG.old`, `MANIFEST-*`, `CURRENT`) even without document changes; treat that as normal. Never open, inspect, query, or modify a pack LevelDB database directly, including with read-only tools or `classic-level`. Verify pack integrity only by comparing SHA-256 hashes against a recorded baseline; if no baseline exists or results are unclear, ask the user to open Foundry and verify, using `compendiumKeys: true` to inspect untranslated compendium data.
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing
