@@ -82,11 +82,12 @@ export default defineConfig([
 	// Global variables that exist in the javascript (nodejs / browser) runtime but are not known by ESLint.
 	{
 		name: 'javascript-globals',
-		files: ['**/*.js'],
+		files: ['**/*.js', '**/*.mjs'],
 		languageOptions: {
 			globals: {
 				URL: 'readonly',
-				console: 'readonly'
+				console: 'readonly',
+				fetch: 'readonly'
 			}
 		}
 	},
