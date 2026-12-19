@@ -8,7 +8,8 @@ description: Commit drafting. Use when asked to suggest, draft, or recommend com
 ## Workflow
 
 - Never create, execute, amend, or modify commits; the user creates commits manually.
-- Inspect relevant changes to ensure proposals match their scope; ask for missing information. Separate independent concerns into distinct proposals.
+- Inspect the relevant diff and files, and confirm the intended effect before proposing. If intent, scope, or effect is unclear, ask for the missing information; do not invent details.
+- Split independent concerns into distinct proposals. Classify by intent and effect, not by file extension or by who/what authored the change. If concerns cannot be split, use the dominant purpose and state it in the body.
 
 ## Commit Format
 
@@ -22,14 +23,82 @@ Write every proposal in English using:
 <optional footer>
 ```
 
-- Always include a body explaining the reason and impact, including previous versus new behavior when relevant. Do not invent details.
-- Keep the title imperative, present tense, with a lowercase description after the prefix, without a final period, and ideally within 72 characters.
-- Separate title, body, and footer with blank lines; do not add blank lines inside the body.
-- Add a footer only when requested, supplied as a reference, or required for a breaking change. For breaking changes, add `!` before the colon and a `BREAKING CHANGE:` footer.
+Omit `(<scope>)` only when the scope rules below say to omit it.
 
-Allowed types: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`.
+- Always include a body explaining the reason and impact, including previous versus new behavior when relevant.
+- Keep the whole title, prefix included, within 72 characters. Use imperative present tense, lowercase description after the prefix except proper nouns and acronyms, and no final period.
+- Separate title/body and body/footer with exactly one blank line. Do not put blank lines inside the body; use single line breaks between sentences or sentence groups if desired, without hard-wrapping body lines to the title limit (renderers wrap visually and agents receive the full text). Keep the body itself at 500 characters or fewer. This limit counts only the body text; the title and the footer are separate parts with their own rules and are not counted toward it. If the body would exceed 500 characters, condense it or split independent concerns into distinct proposals instead of expanding the body.
+- Add a footer only when requested, supplied as a reference, or required for a breaking change. For breaking changes, put `!` before the colon (`feat(scope)!:`) and add a `BREAKING CHANGE:` footer.
 
-Prefer a brief, stable, lowercase scope when applicable. Recommended scopes: `actor`, `item`, `capture`, `combat`, `moves`, `types`, `packs`, `ui`, `sheets`, `settings`, `dnd5e`, `build`, `ci`, `docs`. Omit it for project-wide changes or when no area clearly applies; avoid generic scopes like `misc`, `others`, or `changes`.
+## Choosing the Type
+
+Try the types in this order and use the first that fits: `feat`, `fix`, `test`, `docs`, `style`, `refactor`, `perf`, `build`, `ci`, `chore`, `revert`. `chore` is the last resort, after every other type fails.
+
+| Type | Use when | Do not use when |
+|---|---|---|
+| `feat` | The change adds a new capability to the module, including a new feature module, prototype code, or initial translations. | It only restructures existing code (use `refactor`), tests existing behavior (use `test`), or creates entry-point scaffolding with no new capability (use `refactor`). |
+| `fix` | The change corrects behavior that is demonstrably broken or regressed. | Nothing was broken, e.g. a rename for consistency (use `build(tooling)` or `refactor`), or a pure restructuring. |
+| `test` | The change only adds or changes tests, or fixtures that directly exercise behavior. | It changes production behavior; when tests accompany a `feat`/`fix` in the same commit, the production intent governs the type. |
+| `docs` | The change is descriptive documentation only: README text, specifications, research notes, memories, or explanations. No executable product code changes. | The files prescribe agent behavior or tooling (see `chore(agents)` below), or executable/tooling files change with the prose. |
+| `style` | Formatting only, with no semantic change: whitespace, line endings, formatting-rule output. | Any token, identifier, path, or behavior changes. |
+| `refactor` | Restructuring, renaming, moving, splitting, or merging code with no behavior change and no bug fix, including entry-point/module-structure rewiring that adds no capability. | New capability is added (use `feat`) or a bug is fixed (use `fix`). |
+| `perf` | A performance improvement with unchanged behavior. | Behavior or APIs change; classify by that change instead. |
+| `build` | The change affects the build system or external dependencies. **In this project `build` always carries a scope** — see below. Never write bare `build:` and never write `build(build):`. Local test/lint/format runner config is `build(tooling)`, not `test` or `ci`. | Bare `build:` without one of `tooling`, `packs`, or `release`. |
+| `ci` | The change adds or modifies server-side automation, e.g. `.github/workflows/` that build, test, or release on push, pull request, or schedule. Local runner configuration is not CI. | The tooling runs only locally on the developer's machine (use `build(tooling)`). |
+| `chore` | Maintenance or configuration of non-product systems that fits no type above. It may change repository, development, or agent behavior, but not module behavior for users. It is not a synonym for "internal work": scaffolding, tooling, docs, tests, and refactors have their own types. | Any type above fits. |
+| `revert` | The change undoes a previous commit; name the reverted commit in the body. | The change is a new fix layered on top of old behavior. |
+
+### The three `build` scopes
+
+`build` always takes exactly one of these scopes; choose by dominant effect:
+
+- `build(tooling)` — development-only toolchain: dev dependencies and lockfiles, package-manager/workspace config, local ESLint, Prettier, Vitest, and Playwright config, editor settings, and local-only scripts. Nothing here ships to users.
+- `build(packs)` — the shipped compendium pipeline: compiling `packs-source/` into Foundry packs, pack build scripts/tooling invocation, and repo policy for tracked compiled pack artifacts (e.g. ignoring or untracking compiled databases so sources are the source of truth for release builds).
+- `build(release)` — production of the delivered module artifact: production bundling/minification, module packaging/zipping, and release manifest fields such as version and download URLs.
+
+If a change affects two `build` scopes independently, split it into distinct proposals. If `build(tooling)` changes are only local runner settings with no dependency or pipeline change, `build(tooling)` still applies.
+
+## Choosing the Scope
+
+Scope identifies the affected subsystem — the subject of the change, never its author or tooling of convenience. Use only this closed list, lowercase, without spaces:
+
+`actor`, `item`, `capture`, `combat`, `moves`, `types`, `packs`, `ui`, `sheets`, `settings`, `dnd5e`, `core`, `i18n`, `agents`, `tooling`, `release`
+
+Rules:
+
+- Omit the scope for project-wide changes (mass renames, line-ending normalization) or when no listed subsystem clearly dominates. Do not invent a scope for a one-off change; if no listed scope fits and the area is not project-wide, ask instead of inventing one.
+- Never use generic scopes such as `misc`, `others`, or `changes`. Never use `build`, `docs`, or `ci` as scopes; they are types. (`types` is a domain scope for Pokémon types, unrelated to commit types.)
+- `tooling` and `release` are only valid with the `build` type. `packs` may be used with other types when compendium packs are the subject.
+- `core` is for module-wide lifecycle, entry point, and shared configuration under `src/core/` and `src/main.js`.
+- `i18n` is for internationalization as the subject: UI/settings translations, compendium translation, and their tests, fixtures, and specifications — regardless of where the files live. When i18n is the purpose, `i18n` beats `packs`: i18n test compendium sources are `test(i18n)`, not `test(packs)`. Use `packs` when packs are the subject without a translation purpose.
+- A feature specification in `openspec/` takes its feature's scope (e.g. `docs(i18n)`), not `agents`; only OpenSpec harness configuration itself is agent infrastructure.
+
+### The `agents` scope and the `chore`/`docs` boundary
+
+Use scope `agents` only when the subject is agent infrastructure: `.agents/**`, `AGENTS.md`, agent harness configuration (e.g. OpenCode config), agent skills/scripts, agent memories, and OpenSpec harness setup. Never use it merely because an AI authored ordinary module code; scope follows the subject, not the author. The type then distinguishes configuration from knowledge — file extension is irrelevant, because an `.md` file can be either:
+
+- `chore(agents)` — configuration: normative or procedural content that changes how agents operate by default. Always-loaded instructions, prohibitions, required workflows, skill triggers and `SKILL.md` procedure bodies, harness config files (`.json`, `.jsonc`, `.yaml`), permissions, and agent scripts/tooling. `AGENTS.md` is configuration despite being Markdown; OpenSpec's `config.yaml` is configuration; an agent helper script is configuration/tooling, not documentation.
+- `docs(agents)` — knowledge: descriptive context consulted on demand: `.agents/memory.md`, `.agents/memories/**`, research results, schema notes and other references, and descriptive prose inside skills or memories.
+
+Decision test: ask whether the change tells agents *how to work* (rules, steps, prohibitions, triggers → `chore(agents)`) or tells them *what is known* (facts, findings, explanations → `docs(agents)`). For a mixed commit, the dominant purpose governs; split genuinely independent concerns instead of forcing one label. Human-facing documentation is not agent infrastructure: an AI-assisted-development section in the README is plain `docs` with no scope.
+
+## Examples
+
+```text
+build(tooling): relocate dev dependency configs to .devconfig
+build(packs): stop tracking compiled compendium databases
+build(release): add production module packaging script
+feat(i18n): add initial module internationalization
+test(i18n): add compendium test sources
+docs(i18n): add compendium i18n prototype specification
+chore(agents): add agent instructions and project skills
+docs(agents): add agent memory and research notes
+chore(agents): add OpenSpec project configuration
+refactor(core): establish the new module structure
+style: normalize line endings to CRLF across untouched files
+```
+
+Incorrect: bare `build:` (missing mandatory scope), `build(build):`, `fix(build):` for a behavior-preserving script rename, `chore(build):` for dependency/toolchain changes (use `build(tooling)`), `test(packs):` for i18n fixtures (use `test(i18n)`), `docs(agents):` for `AGENTS.md` or harness config (use `chore(agents)`).
 
 ## Response
 
