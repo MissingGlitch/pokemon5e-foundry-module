@@ -190,3 +190,15 @@ This software may make use of copyrighted material the use of which has not alwa
 Copyright Disclaimer Under Section 107 of the Copyright Act 1976, allowance is made for "fair use" purposes such as criticism, comment, news reporting, teaching, scholarship, and research. Fair use is a use permitted. No copyright(s) is/are claimed over the intellectual property of the aforementioned companies.
 
 The developers gain no profit from this content, which is distributed for free, so it falls under "Fair Use" guidelines.
+
+<br/>
+
+-----
+
+<br/>
+
+## AI-Assisted Development
+
+This project is developed with AI assistance following a spec-driven development (SDD) workflow: changes are proposed, designed, and broken into tasks before implementation, and the result is then checked against that specification with automated tests and manual verification in Foundry.
+
+Development decisions and the final review of every change remain the responsibility of the project's developers.
