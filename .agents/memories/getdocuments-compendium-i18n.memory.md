@@ -1,0 +1,29 @@
+# Memory: `_getDocuments` and Compendium i18n
+
+> Technical evidence about `_getDocuments` from the Foundry v14.371 prototype. Keep documented contracts, runtime observations, and hypotheses distinct. Full route history and current status: [i18n-for-compendiums.memory.md](i18n-for-compendiums.memory.md).
+
+## Rationale and sources
+
+- The prototype wraps `CONFIG.DatabaseBackend._getDocuments` to translate full Actor reads in memory before Foundry caches them. Babele uses similar wrappers, but this does not prove every index or UI path uses `_getDocuments`; it does handle full document reads, so do not claim it never participates in compendium reads.
+- Official v14 docs expose `CompendiumCollection.getIndex()` (loads/caches pack index), `indexDocument()`, `apps`, and `render(force)`; `DocumentIndex` exposes `replaceDocument(doc)`, `index()`, `lookup()`, `trees`, and `uuids`; `Game` exposes `setupGame()`, `initializePacks()`, and `initializeTrees()`. `_getDocuments` is internal, and `CompendiumCollection.initializeTree()` is absent from official `CompendiumCollection`/`DocumentCollection` docs. Docs do not specify complete index-loading order or how an already-rendered Compendium app refreshes after index mutation.
+- Babele's unversioned GitLab source (`babele-runtime-applier.js`) is prior art, not a Foundry contract: it translates pack indexes, calls `initializeTree()` and `clear()`, clears `DocumentIndex.trees`/`uuids`, and calls `index()`, plus wraps `_getDocuments` and `CompendiumCollection.prototype.indexDocument`. Those direct structures/methods are not established supported APIs. Foundry issues `foundryvtt/foundryvtt#7283` (open) and `#10115` (closed, not planned) show no built-in compendium translation contract.
+
+## Direct observations
+
+- Controlled unit test: `index: true` with `indexFields: ["name"]` through `DatabaseBackend.get` reached `_getDocuments` and returned plain index records. This verifies only that controlled path, not the UI's initial index load.
+- Result 4 (`.agents/memories/i18n-tests-results/original-results/original-result-04.txt`): the first captured backend call was a full Actor read (`action: "get"`, `documentName: "Actor"`, no `index`/`indexFields`); the pack was already indexed and the dictionary prepared. Reading Actors populated the cache with translated documents, preserved semantic IDs and `_stats`, and left world Actors unchanged; the list still showed keys.
+- Result 6 (`.agents/memories/i18n-tests-results/original-results/original-result-06.txt`): after the macro explicitly called `getIndex()`, native index names were English and metadata unchanged, yet `pack.apps` text and `game.documentIndex.lookup()` still contained literal keys.
+- Result 10 (`.agents/memories/i18n-tests-results/original-results/original-result-10.route-A.txt`): on a clean load, before any document read, the test pack was already indexed with English native index names and `cacheCount: 0`. The first observed backend read had `index: null`, `indexFields: null`, `packIndexed: true`, `dictionaryPrepared: true`, and `compendiumKeysEnabled: false`, confirming normal full-Actor reads carry no index fields and the dictionary is ready first. Full clean-load checks: `.agents/memories/i18n-tests-results/result-10.md`.
+- Source inspection: `CompendiumCollection` copies `metadata.index` into `pack.index` and marks `indexed` true during construction; `getIndex()` early-returns when requested fields are indexed, so normal UI never calls it. `Game#setupGame()` is async and awaited; it runs `initializePacks()` then `initializeTrees()` before `setup`, then later awaits `game.documentIndex.index()`, whose `_indexCompendium(pack)` indexes `pack.index` entries without document loads. `render()` uses a cached directory tree built before `setup`; `initializeTree()` exists in core but is undocumented in official v14 docs.
+- Therefore wrapping `_getDocuments` translates full document reads once the dictionary is ready, but cannot translate the initial native index, cached tree, or global search populated from `game.data.packs[].index`. Route A pre-seeds that bootstrap index in memory before original `setupGame`; Route 1 (document loads plus `initializeTree()`/`replaceDocument()`, or Babele-style reindex) remains the fallback. The prototype also wraps public `CompendiumCollection.getIndex()` for index retrieval; focused tests cover the wrappers (35 compendium unit tests, 42 total). Route history, costs, SHA-256 persistence verification, and current status live in `i18n-for-compendiums.memory.md`, `result-09.md`–`result-11.md`, and `validation-3.9.md`.
+
+## References
+
+- Foundry v14 [`CompendiumCollection`](https://foundryvtt.com/api/v14/classes/foundry.documents.collections.CompendiumCollection.html)
+- Foundry v14 [`DocumentIndex`](https://foundryvtt.com/api/v14/classes/foundry.helpers.DocumentIndex.html)
+- Foundry v14 [`Game`](https://foundryvtt.com/api/v14/classes/foundry.Game.html)
+- Foundry v14 [`DatabaseBackend`](https://foundryvtt.com/api/v14/classes/foundry.abstract.DatabaseBackend.html)
+- Foundry v14 [`DatabaseGetOperation`](https://foundryvtt.com/api/v14/interfaces/foundry.abstract.types.DatabaseGetOperation.html)
+- Babele [unversioned/current GitLab source](https://gitlab.com/riccisi/foundryvtt-babele)
+- Foundry issues [`#7283`](https://github.com/foundryvtt/foundryvtt/issues/7283) and [`#10115`](https://github.com/foundryvtt/foundryvtt/issues/10115)
+- Reports: `.agents/memories/i18n-tests-results/result-04.md`–`result-11.md`; originals `.agents/memories/i18n-tests-results/original-results/original-result-04.txt`–`original-result-10.route-A.txt` and `original-result-11.route-A.txt`; automated validation `.agents/memories/i18n-tests-results/validation-3.9.md`; macros `macros/verify-compendium-i18n-prototype.js`, `macros/probe-route-a-observations.js`, and `macros/verify-route-a-startup.js`

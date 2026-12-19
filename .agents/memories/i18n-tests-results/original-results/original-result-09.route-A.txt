@@ -1,0 +1,466 @@
+Result 09 - Route A
+
+1. Estado inicial de la configuración del mundo: English + keys false + debug true.
+
+2. En la consola del navegador, ejecución del localStorage.setItem('pokemon5e.routeAProbe', 'true') y luego recargar. Resultados en consola:
+Uso del comando en la consola antes de recargar (retornó undefined sin nada)
+---
+localStorage.setItem('pokemon5e.routeAProbe', 'true')
+undefined
+---
+
+Resultados tras recargar:
+---
+Foundry VTT | Foundry Virtual Tabletop ESModule loaded foundry.mjs:223518:9
+pokemon5e | main.js (Initializing module) main.js:13:9
+pokemon5e | hooks/init.js (Registering init hooks) init.js:10:10
+pokemon5e | hooks/i18n.js (Registering i18n hooks) i18n.js:12:10
+Foundry VTT | Initializing Foundry Virtual Tabletop Game foundry.mjs:209105:13
+D&D 5e | Initializing the D&D Fifth Game System - Version 6.1.2 utils.mjs:687:17
+D&D 5e | Registering Module Data utils.mjs:687:17
+D&D 5e | Registering Module Redirects utils.mjs:687:17
+
+pokemon5e | Route A probe installed on Game#setupGame. route-a-probe.js:219:10
+
+Foundry VTT | Loaded localization file systems/dnd5e/lang/en.json foundry.mjs:207937:15
+Foundry VTT | Loaded localization file lang/en.json foundry.mjs:207937:15
+Foundry VTT | Loaded localization file modules/pokemon5e/lang/en.json foundry.mjs:207937:15
+
+pokemon5e | config/settings.js (Registering settings) settings.js:12:10
+
+pokemon5e | Route A probe before setupGame {
+  "dictionaryPreparationMs": 52,
+  "bootstrapTranslationMs": 0,
+  "bootstrapReport": {
+    "packsAvailable": true,
+    "packsCount": 32,
+    "packFound": true,
+    "packFields": [
+      "name",
+      "label",
+      "path",
+      "type",
+      "system",
+      "ownership",
+      "flags",
+      "packageType",
+      "packageName",
+      "id",
+      "index",
+      "folders"
+    ],
+    "packId": "pokemon5e.i18n-test-actors",
+    "packName": "i18n-test-actors",
+    "packType": "Actor",
+    "dictionaryPrepared": true,
+    "hasIndex": true,
+    "indexLength": 5,
+    "indexEntryFields": [
+      "_id",
+      "name",
+      "type",
+      "img",
+      "folder",
+      "sort"
+    ],
+    "namesBefore": [
+      "POKEMON5E.I18nTest.Actors.Actor01.Name",
+      "POKEMON5E.I18nTest.Actors.Actor02.Name",
+      "POKEMON5E.I18nTest.Actors.Actor03.Name",
+      "POKEMON5E.I18nTest.Actors.Actor04.Name",
+      "POKEMON5E.I18nTest.Actors.Actor05.Name"
+    ],
+    "namesAfter": [
+      "Voltwhisk",
+      "Calmstream",
+      "Embercrest",
+      "Sunbud",
+      "Patchshade"
+    ],
+    "translatedEntries": 5,
+    "unchangedNonNameMetadata": true
+  }
+} route-a-probe.js:175:12
+
+Foundry VTT | Prepared World Documents in 204ms foundry.mjs:209392:13
+D&D 5e | Setting Up Compendium Packs utils.mjs:687:17
+Foundry VTT | Document indexing complete in 189ms. foundry.mjs:207126:15
+
+pokemon5e | Route A probe original setupGame completed {"originalSetupGameMs":2414} route-a-probe.js:191:13
+
+Foundry VTT | Constructed index of pokemon5e.i18n-test-items Compendium containing 0 entries foundry.mjs:28354:13
+
+---
+En estos mensajes de consola incluí logs propios de Foundry y D&D5e que siempre aparecen todo el rato y siempre han aparecido, pero siempre los había ignorado y en los otros tests solo enviaba los referentes a nuestras pruebas. Sin embargo, en caso de que sea relevantes, decidí incluirlos por si acaso. Esos logs tanto de Foundry como de D&D5e siempre aparecen en la consola del navegador cada vez que se carga/recarga el mundo. No son todos, hay un montón de logs que aparecen, y precisamente como son muchísimos, antes simplemente los ignoraba. Esta vez decidí de forma selectiva aquellos que puede que sean relevantes para nuestro caso. En el orden en el que los registré fue el orden en el que aparecieron. Sí están en el orden en el que aparecieron en la consola (aunque claramente no están el montón de logs de otras cosas no relevantes que ignoré como el log de "fonts loaded and ready" entre otros que consideré no relevantes para esto)
+
+3. Ejecución de la macro. Resultados de la consola:
+---
+pokemon5e | Route A startup observations {
+  "settings": {
+    "dataLanguage": "en",
+    "compendiumKeys": false,
+    "debugMode": true
+  },
+  "interfaceLanguage": "en",
+  "pack": {
+    "collection": "pokemon5e.i18n-test-actors",
+    "documentName": "Actor",
+    "indexed": true,
+    "title": "POKEMON5E.Compendiums.I18nTestActors",
+    "indexFields": [
+      "_id",
+      "name",
+      "img",
+      "type",
+      "sort",
+      "folder"
+    ],
+    "index": [
+      {
+        "id": "i18nTestActor001",
+        "name": "Voltwhisk",
+        "uuid": "Compendium.pokemon5e.i18n-test-actors.Actor.i18nTestActor001"
+      },
+      {
+        "id": "i18nTestActor002",
+        "name": "Calmstream",
+        "uuid": "Compendium.pokemon5e.i18n-test-actors.Actor.i18nTestActor002"
+      },
+      {
+        "id": "i18nTestActor003",
+        "name": "Embercrest",
+        "uuid": "Compendium.pokemon5e.i18n-test-actors.Actor.i18nTestActor003"
+      },
+      {
+        "id": "i18nTestActor004",
+        "name": "Sunbud",
+        "uuid": "Compendium.pokemon5e.i18n-test-actors.Actor.i18nTestActor004"
+      },
+      {
+        "id": "i18nTestActor005",
+        "name": "Patchshade",
+        "uuid": "Compendium.pokemon5e.i18n-test-actors.Actor.i18nTestActor005"
+      }
+    ],
+    "cacheCount": 0,
+    "cache": [],
+    "metadata": {
+      "name": "i18n-test-actors",
+      "label": "POKEMON5E.Compendiums.I18nTestActors",
+      "path": "modules/pokemon5e/packs/i18n-test/actors",
+      "type": "Actor",
+      "system": "dnd5e",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {},
+      "packageType": "module",
+      "packageName": "pokemon5e",
+      "id": "pokemon5e.i18n-test-actors"
+    }
+  },
+  "packApps": [
+    {
+      "application": "Compendium",
+      "id": "Compendium-pokemon5e_i18n-test-actors",
+      "rendered": false,
+      "text": null
+    }
+  ],
+  "documentIndex": {
+    "volt": [
+      {
+        "documentName": "Actor",
+        "uuid": "Compendium.pokemon5e.pokedex_bestiary.Actor.eaEJm2P8qZsNbiFh",
+        "pack": "pokemon5e.pokedex_bestiary",
+        "id": "eaEJm2P8qZsNbiFh",
+        "name": "Voltorb"
+      },
+      {
+        "documentName": "Actor",
+        "uuid": "Compendium.pokemon5e.i18n-test-actors.Actor.i18nTestActor001",
+        "pack": "pokemon5e.i18n-test-actors",
+        "id": "i18nTestActor001",
+        "name": "Voltwhisk"
+      },
+      {
+        "documentName": "Actor",
+        "uuid": "Compendium.pokemon5e.pokedex_bestiary.Actor.Ps7SOUn9lxKsQYRR",
+        "pack": "pokemon5e.pokedex_bestiary",
+        "id": "Ps7SOUn9lxKsQYRR",
+        "name": "Voltorb (Hisui)"
+      }
+    ],
+    "voltwhisk": [
+      {
+        "documentName": "Actor",
+        "uuid": "Compendium.pokemon5e.i18n-test-actors.Actor.i18nTestActor001",
+        "pack": "pokemon5e.i18n-test-actors",
+        "id": "i18nTestActor001",
+        "name": "Voltwhisk"
+      }
+    ],
+    "actor": [
+      {
+        "documentName": "Actor",
+        "uuid": "Actor.VFJzvEdP9VoBIQWR",
+        "pack": null,
+        "id": "VFJzvEdP9VoBIQWR",
+        "name": "Actor de prueba mínimo"
+      },
+      {
+        "documentName": "Actor",
+        "uuid": "Actor.x9FyC8OE5fV2XxIF",
+        "pack": null,
+        "id": "x9FyC8OE5fV2XxIF",
+        "name": "Actor de prueba mínimo2"
+      },
+      {
+        "documentName": "Actor",
+        "uuid": "Actor.bCfyDOC1EC5rBp7q",
+        "pack": null,
+        "id": "bCfyDOC1EC5rBp7q",
+        "name": "Este es el nombre del actor"
+      }
+    ],
+    "id": [],
+    "keyPrefix": []
+  },
+  "worldActors": {
+    "count": 3,
+    "ids": [
+      "VFJzvEdP9VoBIQWR",
+      "x9FyC8OE5fV2XxIF",
+      "bCfyDOC1EC5rBp7q"
+    ]
+  },
+  "bootstrap": {
+    "testPackEntryPresent": true,
+    "testPackIndexConsumedByConstructor": true
+  }
+} foundry.mjs line 53756 > AsyncFunction:115:10
+
+---
+
+4. Tras la primera ejecución del macro. Revisión manual del compendio.
+Se abrió el compendio manualmente. Todos los actores de prueba estaban traducidos, la búsqueda funcionaba (Volt y Ember daban como resultado los actores correspondientes, 01 no daba resultados). Al cerrar y volver a abrir el compendio, seguí la lista traducida.
+Al abrir un actor para validar su interior, cargó esto en la consola:
+---
+pokemon5e | First test Actor backend read 
+Object { pack: "pokemon5e.i18n-test-actors", documentName: "Actor", index: null, optionsIndex: null, indexFields: null, optionsIndexFields: null, operationKeys: (7) […], packIndexed: true, dictionaryPrepared: true, compendiumKeysEnabled: false }
+​
+compendiumKeysEnabled: false
+​
+dictionaryPrepared: true
+​
+documentName: "Actor"
+​
+index: null
+​
+indexFields: null
+​
+operationKeys: Array(7) [ "query", "pack", "action", … ]
+​​
+0: "query"
+​​
+1: "pack"
+​​
+2: "action"
+​​
+3: "documentName"
+​​
+4: "parent"
+​​
+5: "modifiedTime"
+​​
+6: "broadcast"
+​​
+length: 7
+​​
+<prototype>: Array []
+​
+optionsIndex: null
+​
+optionsIndexFields: null
+​
+pack: "pokemon5e.i18n-test-actors"
+​
+packIndexed: true
+​
+<prototype>: Object { … }
+index.js:220:14
+
+---
+El actor por dentro tenía su nombre y biografía traducidas con normalidad.
+
+5. Segunda ejecución de la macro tras lo anterior (sin cerrar el compendio, con el compendio abierto pero la ficha ya cerrada). Resultados de la consola:
+---
+pokemon5e | Route A startup observations {
+  "settings": {
+    "dataLanguage": "en",
+    "compendiumKeys": false,
+    "debugMode": true
+  },
+  "interfaceLanguage": "en",
+  "pack": {
+    "collection": "pokemon5e.i18n-test-actors",
+    "documentName": "Actor",
+    "indexed": true,
+    "title": "POKEMON5E.Compendiums.I18nTestActors",
+    "indexFields": [
+      "_id",
+      "name",
+      "img",
+      "type",
+      "sort",
+      "folder"
+    ],
+    "index": [
+      {
+        "id": "i18nTestActor001",
+        "name": "Voltwhisk",
+        "uuid": "Compendium.pokemon5e.i18n-test-actors.Actor.i18nTestActor001"
+      },
+      {
+        "id": "i18nTestActor002",
+        "name": "Calmstream",
+        "uuid": "Compendium.pokemon5e.i18n-test-actors.Actor.i18nTestActor002"
+      },
+      {
+        "id": "i18nTestActor003",
+        "name": "Embercrest",
+        "uuid": "Compendium.pokemon5e.i18n-test-actors.Actor.i18nTestActor003"
+      },
+      {
+        "id": "i18nTestActor004",
+        "name": "Sunbud",
+        "uuid": "Compendium.pokemon5e.i18n-test-actors.Actor.i18nTestActor004"
+      },
+      {
+        "id": "i18nTestActor005",
+        "name": "Patchshade",
+        "uuid": "Compendium.pokemon5e.i18n-test-actors.Actor.i18nTestActor005"
+      }
+    ],
+    "cacheCount": 1,
+    "cache": [
+      {
+        "id": "i18nTestActor001",
+        "name": "Voltwhisk",
+        "publicBiography": "At twilight, Voltwhisk's cheek fur glimmers with tiny static sparks. It naps among fern roots, where the night air keeps its coat lively.",
+        "semanticId": "pokemon5e.i18n-test.actor-01",
+        "stats": {
+          "coreVersion": "14.371",
+          "systemId": null,
+          "systemVersion": null,
+          "createdTime": null,
+          "modifiedTime": null,
+          "lastModifiedBy": null,
+          "compendiumSource": null,
+          "duplicateSource": null,
+          "exportSource": null
+        },
+        "uuid": "Compendium.pokemon5e.i18n-test-actors.Actor.i18nTestActor001"
+      }
+    ],
+    "metadata": {
+      "name": "i18n-test-actors",
+      "label": "POKEMON5E.Compendiums.I18nTestActors",
+      "path": "modules/pokemon5e/packs/i18n-test/actors",
+      "type": "Actor",
+      "system": "dnd5e",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {},
+      "packageType": "module",
+      "packageName": "pokemon5e",
+      "id": "pokemon5e.i18n-test-actors"
+    }
+  },
+  "packApps": [
+    {
+      "application": "Compendium",
+      "id": "Compendium-pokemon5e_i18n-test-actors",
+      "rendered": true,
+      "text": "POKEMON5E.Compendiums.I18nTestActors POKEMON5E.Compendiums.I18nTestActors Calmstream Embercrest Patchshade Sunbud Voltwhisk"
+    }
+  ],
+  "documentIndex": {
+    "volt": [
+      {
+        "documentName": "Actor",
+        "uuid": "Compendium.pokemon5e.pokedex_bestiary.Actor.eaEJm2P8qZsNbiFh",
+        "pack": "pokemon5e.pokedex_bestiary",
+        "id": "eaEJm2P8qZsNbiFh",
+        "name": "Voltorb"
+      },
+      {
+        "documentName": "Actor",
+        "uuid": "Compendium.pokemon5e.i18n-test-actors.Actor.i18nTestActor001",
+        "pack": "pokemon5e.i18n-test-actors",
+        "id": "i18nTestActor001",
+        "name": "Voltwhisk"
+      },
+      {
+        "documentName": "Actor",
+        "uuid": "Compendium.pokemon5e.pokedex_bestiary.Actor.Ps7SOUn9lxKsQYRR",
+        "pack": "pokemon5e.pokedex_bestiary",
+        "id": "Ps7SOUn9lxKsQYRR",
+        "name": "Voltorb (Hisui)"
+      }
+    ],
+    "voltwhisk": [
+      {
+        "documentName": "Actor",
+        "uuid": "Compendium.pokemon5e.i18n-test-actors.Actor.i18nTestActor001",
+        "pack": "pokemon5e.i18n-test-actors",
+        "id": "i18nTestActor001",
+        "name": "Voltwhisk"
+      }
+    ],
+    "actor": [
+      {
+        "documentName": "Actor",
+        "uuid": "Actor.VFJzvEdP9VoBIQWR",
+        "pack": null,
+        "id": "VFJzvEdP9VoBIQWR",
+        "name": "Actor de prueba mínimo"
+      },
+      {
+        "documentName": "Actor",
+        "uuid": "Actor.x9FyC8OE5fV2XxIF",
+        "pack": null,
+        "id": "x9FyC8OE5fV2XxIF",
+        "name": "Actor de prueba mínimo2"
+      },
+      {
+        "documentName": "Actor",
+        "uuid": "Actor.bCfyDOC1EC5rBp7q",
+        "pack": null,
+        "id": "bCfyDOC1EC5rBp7q",
+        "name": "Este es el nombre del actor"
+      }
+    ],
+    "id": [],
+    "keyPrefix": []
+  },
+  "worldActors": {
+    "count": 3,
+    "ids": [
+      "VFJzvEdP9VoBIQWR",
+      "x9FyC8OE5fV2XxIF",
+      "bCfyDOC1EC5rBp7q"
+    ]
+  },
+  "bootstrap": {
+    "testPackEntryPresent": true,
+    "testPackIndexConsumedByConstructor": true
+  }
+} foundry.mjs line 53756 > AsyncFunction:115:10
+
+---
+
+No saltó ningún error en todo el proceso

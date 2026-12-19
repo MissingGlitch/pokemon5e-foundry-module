@@ -1,0 +1,707 @@
+Same as Foundry + false
+---
+pokemon5e | Compendium i18n prototype verification {
+  "settings": {
+    "dataLanguage": "foundry",
+    "compendiumKeys": false
+  },
+  "interfaceLanguage": {
+    "before": "en",
+    "after": "en",
+    "unchanged": true
+  },
+  "pack": {
+    "collection": "pokemon5e.i18n-test-actors",
+    "documentName": "Actor",
+    "indexed": true,
+    "metadataUnchanged": true,
+    "indexUnchanged": false,
+    "cacheCountBefore": 0,
+    "cacheCountAfter": 5,
+    "cacheUnchanged": false
+  },
+  "worldActors": {
+    "countBefore": 3,
+    "countAfter": 3,
+    "unchanged": true
+  },
+  "testActors": [
+    {
+      "id": "i18nTestActor001",
+      "name": "Voltwhisk",
+      "publicBiography": "At twilight, Voltwhisk's cheek fur glimmers with tiny static sparks. It naps among fern roots, where the night air keeps its coat lively.",
+      "semanticId": "pokemon5e.i18n-test.actor-01",
+      "stats": {
+        "coreVersion": "14.371",
+        "systemId": null,
+        "systemVersion": null,
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "id": "i18nTestActor002",
+      "name": "Calmstream",
+      "publicBiography": "Calmstream's floating ribbons trace slow circles through the air. Their gentle glow helps restless companions settle after a busy day.",
+      "semanticId": "pokemon5e.i18n-test.actor-02",
+      "stats": {
+        "coreVersion": "14.371",
+        "systemId": null,
+        "systemVersion": null,
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "id": "i18nTestActor003",
+      "name": "Embercrest",
+      "publicBiography": "Embercrest stores warmth in a ridge of dark scales along its back. One quick breath sends a golden flare dancing above its head.",
+      "semanticId": "pokemon5e.i18n-test.actor-03",
+      "stats": {
+        "coreVersion": "14.371",
+        "systemId": null,
+        "systemVersion": null,
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "id": "i18nTestActor004",
+      "name": "Sunbud",
+      "publicBiography": "A round green bud rests between Sunbud's shoulders, storing energy from bright days. After soaking up the morning sun, it can travel for hours without tiring.",
+      "semanticId": "pokemon5e.i18n-test.actor-04",
+      "stats": {
+        "coreVersion": "14.371",
+        "systemId": null,
+        "systemVersion": null,
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "id": "i18nTestActor005",
+      "name": "Patchshade",
+      "publicBiography": "Patchshade wears a loose hood stitched from fallen leaves and cloth scraps. It prefers quiet corners, where it practices keeping its patchwork hood neatly in place.",
+      "semanticId": "pokemon5e.i18n-test.actor-05",
+      "stats": {
+        "coreVersion": "14.371",
+        "systemId": null,
+        "systemVersion": null,
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    }
+  ]
+} foundry.mjs line 53756 > AsyncFunction:94:10
+---
+
+Same as Foundry + true
+---
+pokemon5e | Compendium i18n prototype verification {
+  "settings": {
+    "dataLanguage": "foundry",
+    "compendiumKeys": true
+  },
+  "interfaceLanguage": {
+    "before": "en",
+    "after": "en",
+    "unchanged": true
+  },
+  "pack": {
+    "collection": "pokemon5e.i18n-test-actors",
+    "documentName": "Actor",
+    "indexed": true,
+    "metadataUnchanged": true,
+    "indexUnchanged": false,
+    "cacheCountBefore": 0,
+    "cacheCountAfter": 5,
+    "cacheUnchanged": false
+  },
+  "worldActors": {
+    "countBefore": 3,
+    "countAfter": 3,
+    "unchanged": true
+  },
+  "testActors": [
+    {
+      "id": "i18nTestActor001",
+      "name": "POKEMON5E.I18nTest.Actors.Actor01.Name",
+      "publicBiography": "POKEMON5E.I18nTest.Actors.Actor01.Biography.Public",
+      "semanticId": "pokemon5e.i18n-test.actor-01",
+      "stats": {
+        "coreVersion": "14.371",
+        "systemId": null,
+        "systemVersion": null,
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "id": "i18nTestActor002",
+      "name": "POKEMON5E.I18nTest.Actors.Actor02.Name",
+      "publicBiography": "POKEMON5E.I18nTest.Actors.Actor02.Biography.Public",
+      "semanticId": "pokemon5e.i18n-test.actor-02",
+      "stats": {
+        "coreVersion": "14.371",
+        "systemId": null,
+        "systemVersion": null,
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "id": "i18nTestActor003",
+      "name": "POKEMON5E.I18nTest.Actors.Actor03.Name",
+      "publicBiography": "POKEMON5E.I18nTest.Actors.Actor03.Biography.Public",
+      "semanticId": "pokemon5e.i18n-test.actor-03",
+      "stats": {
+        "coreVersion": "14.371",
+        "systemId": null,
+        "systemVersion": null,
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "id": "i18nTestActor004",
+      "name": "POKEMON5E.I18nTest.Actors.Actor04.Name",
+      "publicBiography": "POKEMON5E.I18nTest.Actors.Actor04.Biography.Public",
+      "semanticId": "pokemon5e.i18n-test.actor-04",
+      "stats": {
+        "coreVersion": "14.371",
+        "systemId": null,
+        "systemVersion": null,
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "id": "i18nTestActor005",
+      "name": "POKEMON5E.I18nTest.Actors.Actor05.Name",
+      "publicBiography": "POKEMON5E.I18nTest.Actors.Actor05.Biography.Public",
+      "semanticId": "pokemon5e.i18n-test.actor-05",
+      "stats": {
+        "coreVersion": "14.371",
+        "systemId": null,
+        "systemVersion": null,
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    }
+  ]
+} foundry.mjs line 53756 > AsyncFunction:94:10
+
+---
+
+English + false
+---
+pokemon5e | Compendium i18n prototype verification {
+  "settings": {
+    "dataLanguage": "en",
+    "compendiumKeys": false
+  },
+  "interfaceLanguage": {
+    "before": "en",
+    "after": "en",
+    "unchanged": true
+  },
+  "pack": {
+    "collection": "pokemon5e.i18n-test-actors",
+    "documentName": "Actor",
+    "indexed": true,
+    "metadataUnchanged": true,
+    "indexUnchanged": false,
+    "cacheCountBefore": 0,
+    "cacheCountAfter": 5,
+    "cacheUnchanged": false
+  },
+  "worldActors": {
+    "countBefore": 3,
+    "countAfter": 3,
+    "unchanged": true
+  },
+  "testActors": [
+    {
+      "id": "i18nTestActor001",
+      "name": "Voltwhisk",
+      "publicBiography": "At twilight, Voltwhisk's cheek fur glimmers with tiny static sparks. It naps among fern roots, where the night air keeps its coat lively.",
+      "semanticId": "pokemon5e.i18n-test.actor-01",
+      "stats": {
+        "coreVersion": "14.371",
+        "systemId": null,
+        "systemVersion": null,
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "id": "i18nTestActor002",
+      "name": "Calmstream",
+      "publicBiography": "Calmstream's floating ribbons trace slow circles through the air. Their gentle glow helps restless companions settle after a busy day.",
+      "semanticId": "pokemon5e.i18n-test.actor-02",
+      "stats": {
+        "coreVersion": "14.371",
+        "systemId": null,
+        "systemVersion": null,
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "id": "i18nTestActor003",
+      "name": "Embercrest",
+      "publicBiography": "Embercrest stores warmth in a ridge of dark scales along its back. One quick breath sends a golden flare dancing above its head.",
+      "semanticId": "pokemon5e.i18n-test.actor-03",
+      "stats": {
+        "coreVersion": "14.371",
+        "systemId": null,
+        "systemVersion": null,
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "id": "i18nTestActor004",
+      "name": "Sunbud",
+      "publicBiography": "A round green bud rests between Sunbud's shoulders, storing energy from bright days. After soaking up the morning sun, it can travel for hours without tiring.",
+      "semanticId": "pokemon5e.i18n-test.actor-04",
+      "stats": {
+        "coreVersion": "14.371",
+        "systemId": null,
+        "systemVersion": null,
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "id": "i18nTestActor005",
+      "name": "Patchshade",
+      "publicBiography": "Patchshade wears a loose hood stitched from fallen leaves and cloth scraps. It prefers quiet corners, where it practices keeping its patchwork hood neatly in place.",
+      "semanticId": "pokemon5e.i18n-test.actor-05",
+      "stats": {
+        "coreVersion": "14.371",
+        "systemId": null,
+        "systemVersion": null,
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    }
+  ]
+} foundry.mjs line 53756 > AsyncFunction:94:10
+
+---
+
+
+Spanish + false
+---
+pokemon5e | Compendium i18n prototype verification {
+  "settings": {
+    "dataLanguage": "es",
+    "compendiumKeys": false
+  },
+  "interfaceLanguage": {
+    "before": "en",
+    "after": "en",
+    "unchanged": true
+  },
+  "pack": {
+    "collection": "pokemon5e.i18n-test-actors",
+    "documentName": "Actor",
+    "indexed": true,
+    "metadataUnchanged": true,
+    "indexUnchanged": false,
+    "cacheCountBefore": 0,
+    "cacheCountAfter": 5,
+    "cacheUnchanged": false
+  },
+  "worldActors": {
+    "countBefore": 3,
+    "countAfter": 3,
+    "unchanged": true
+  },
+  "testActors": [
+    {
+      "id": "i18nTestActor001",
+      "name": "Chisporrostro",
+      "publicBiography": "Al caer la tarde, el pelaje de sus mejillas destella con diminutas chispas. Suele dormitar entre raíces de helecho, donde la brisa nocturna le renueva el ánimo.",
+      "semanticId": "pokemon5e.i18n-test.actor-01",
+      "stats": {
+        "coreVersion": "14.371",
+        "systemId": null,
+        "systemVersion": null,
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "id": "i18nTestActor002",
+      "name": "Cintaserena",
+      "publicBiography": "Las cintas de Cintaserena dibujan círculos lentos en el aire. Su brillo tenue tranquiliza a quienes la acompañan después de un día agitado.",
+      "semanticId": "pokemon5e.i18n-test.actor-02",
+      "stats": {
+        "coreVersion": "14.371",
+        "systemId": null,
+        "systemVersion": null,
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "id": "i18nTestActor003",
+      "name": "Crestabrasa",
+      "publicBiography": "Crestabrasa conserva el calor en una hilera de escamas oscuras sobre el lomo. Al exhalar, una llamarada dorada baila brevemente sobre su cabeza.",
+      "semanticId": "pokemon5e.i18n-test.actor-03",
+      "stats": {
+        "coreVersion": "14.371",
+        "systemId": null,
+        "systemVersion": null,
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "id": "i18nTestActor004",
+      "name": "Brotesol",
+      "publicBiography": "Entre los hombros de Brotesol crece un brote redondo que guarda energía de los días soleados. Después de tomar el sol por la mañana, puede viajar durante horas sin agotarse.",
+      "semanticId": "pokemon5e.i18n-test.actor-04",
+      "stats": {
+        "coreVersion": "14.371",
+        "systemId": null,
+        "systemVersion": null,
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "id": "i18nTestActor005",
+      "name": "Sombrazurcida",
+      "publicBiography": "Sombrazurcida lleva una capucha holgada cosida con hojas caídas y retazos de tela. Busca rincones tranquilos para practicar cómo mantener su atuendo remendado en orden.",
+      "semanticId": "pokemon5e.i18n-test.actor-05",
+      "stats": {
+        "coreVersion": "14.371",
+        "systemId": null,
+        "systemVersion": null,
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    }
+  ]
+} foundry.mjs line 53756 > AsyncFunction:94:10
+
+---
+
+PortugueseBR + false
+---
+pokemon5e | Compendium i18n prototype verification {
+  "settings": {
+    "dataLanguage": "pt-BR",
+    "compendiumKeys": false
+  },
+  "interfaceLanguage": {
+    "before": "en",
+    "after": "en",
+    "unchanged": true
+  },
+  "pack": {
+    "collection": "pokemon5e.i18n-test-actors",
+    "documentName": "Actor",
+    "indexed": true,
+    "metadataUnchanged": true,
+    "indexUnchanged": false,
+    "cacheCountBefore": 0,
+    "cacheCountAfter": 5,
+    "cacheUnchanged": false
+  },
+  "worldActors": {
+    "countBefore": 3,
+    "countAfter": 3,
+    "unchanged": true
+  },
+  "testActors": [
+    {
+      "id": "i18nTestActor001",
+      "name": "Faíscabigode",
+      "publicBiography": "Ao anoitecer, os pelos de suas bochechas brilham com pequenas faíscas. Gosta de cochilar entre raízes de samambaia, onde a brisa noturna renova sua energia.",
+      "semanticId": "pokemon5e.i18n-test.actor-01",
+      "stats": {
+        "coreVersion": "14.371",
+        "systemId": null,
+        "systemVersion": null,
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "id": "i18nTestActor002",
+      "name": "Fita Serena",
+      "publicBiography": "As fitas de Fita Serena desenham círculos lentos no ar. Seu brilho suave ajuda a acalmar quem está por perto depois de um dia agitado.",
+      "semanticId": "pokemon5e.i18n-test.actor-02",
+      "stats": {
+        "coreVersion": "14.371",
+        "systemId": null,
+        "systemVersion": null,
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "id": "i18nTestActor003",
+      "name": "Crista de Brasa",
+      "publicBiography": "Crista de Brasa armazena calor numa fileira de escamas escuras ao longo do dorso. Ao soltar o ar, faz uma labareda dourada dançar por um instante acima da cabeça.",
+      "semanticId": "pokemon5e.i18n-test.actor-03",
+      "stats": {
+        "coreVersion": "14.371",
+        "systemId": null,
+        "systemVersion": null,
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "id": "i18nTestActor004",
+      "name": "Broto Solar",
+      "publicBiography": "Um botão verde e arredondado cresce entre os ombros de Broto Solar e guarda energia dos dias ensolarados. Depois de tomar o sol da manhã, consegue viajar por horas sem se cansar.",
+      "semanticId": "pokemon5e.i18n-test.actor-04",
+      "stats": {
+        "coreVersion": "14.371",
+        "systemId": null,
+        "systemVersion": null,
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "id": "i18nTestActor005",
+      "name": "Sombra de Retalhos",
+      "publicBiography": "Sombra de Retalhos usa um capuz folgado, costurado com folhas caídas e pedaços de tecido. Prefere cantos tranquilos, onde ajeita com cuidado seu disfarce remendado.",
+      "semanticId": "pokemon5e.i18n-test.actor-05",
+      "stats": {
+        "coreVersion": "14.371",
+        "systemId": null,
+        "systemVersion": null,
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    }
+  ]
+} foundry.mjs line 53756 > AsyncFunction:94:10
+
+---
+
+German + false
+---
+pokemon5e | Compendium i18n prototype verification {
+  "settings": {
+    "dataLanguage": "de",
+    "compendiumKeys": false
+  },
+  "interfaceLanguage": {
+    "before": "en",
+    "after": "en",
+    "unchanged": true
+  },
+  "pack": {
+    "collection": "pokemon5e.i18n-test-actors",
+    "documentName": "Actor",
+    "indexed": true,
+    "metadataUnchanged": true,
+    "indexUnchanged": false,
+    "cacheCountBefore": 0,
+    "cacheCountAfter": 5,
+    "cacheUnchanged": false
+  },
+  "worldActors": {
+    "countBefore": 3,
+    "countAfter": 3,
+    "unchanged": true
+  },
+  "testActors": [
+    {
+      "id": "i18nTestActor001",
+      "name": "POKEMON5E.I18nTest.Actors.Actor01.Name",
+      "publicBiography": "POKEMON5E.I18nTest.Actors.Actor01.Biography.Public",
+      "semanticId": "pokemon5e.i18n-test.actor-01",
+      "stats": {
+        "coreVersion": "14.371",
+        "systemId": null,
+        "systemVersion": null,
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "id": "i18nTestActor002",
+      "name": "POKEMON5E.I18nTest.Actors.Actor02.Name",
+      "publicBiography": "POKEMON5E.I18nTest.Actors.Actor02.Biography.Public",
+      "semanticId": "pokemon5e.i18n-test.actor-02",
+      "stats": {
+        "coreVersion": "14.371",
+        "systemId": null,
+        "systemVersion": null,
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "id": "i18nTestActor003",
+      "name": "POKEMON5E.I18nTest.Actors.Actor03.Name",
+      "publicBiography": "POKEMON5E.I18nTest.Actors.Actor03.Biography.Public",
+      "semanticId": "pokemon5e.i18n-test.actor-03",
+      "stats": {
+        "coreVersion": "14.371",
+        "systemId": null,
+        "systemVersion": null,
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "id": "i18nTestActor004",
+      "name": "POKEMON5E.I18nTest.Actors.Actor04.Name",
+      "publicBiography": "POKEMON5E.I18nTest.Actors.Actor04.Biography.Public",
+      "semanticId": "pokemon5e.i18n-test.actor-04",
+      "stats": {
+        "coreVersion": "14.371",
+        "systemId": null,
+        "systemVersion": null,
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "id": "i18nTestActor005",
+      "name": "POKEMON5E.I18nTest.Actors.Actor05.Name",
+      "publicBiography": "POKEMON5E.I18nTest.Actors.Actor05.Biography.Public",
+      "semanticId": "pokemon5e.i18n-test.actor-05",
+      "stats": {
+        "coreVersion": "14.371",
+        "systemId": null,
+        "systemVersion": null,
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    }
+  ]
+} foundry.mjs line 53756 > AsyncFunction:94:10
+
+---

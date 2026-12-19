@@ -1,0 +1,895 @@
+English + keys false + debug true
+1. Abrí el compendio. Lista con keys. No verifiqué nada más.
+2. Ejecuté el macro. Consola:
+---
+pokemon5e | First test Actor getIndex call 
+Object { pack: "pokemon5e.i18n-test-actors", options: null, indexed: true, dictionaryPrepared: true, compendiumKeysEnabled: false }
+​
+compendiumKeysEnabled: false
+​
+dictionaryPrepared: true
+​
+indexed: true
+​
+options: null
+​
+pack: "pokemon5e.i18n-test-actors"
+​
+<prototype>: Object { … }
+index.js:96:15
+---
+pokemon5e | First test Actor backend read 
+Object { pack: "pokemon5e.i18n-test-actors", documentName: "Actor", index: null, optionsIndex: null, indexFields: null, optionsIndexFields: null, operationKeys: (7) […], packIndexed: true, dictionaryPrepared: true, compendiumKeysEnabled: false }
+​
+compendiumKeysEnabled: false
+​
+dictionaryPrepared: true
+​
+documentName: "Actor"
+​
+index: null
+​
+indexFields: null
+​
+operationKeys: Array(7) [ "query", "pack", "action", … ]
+​​
+0: "query"
+​​
+1: "pack"
+​​
+2: "action"
+​​
+3: "documentName"
+​​
+4: "parent"
+​​
+5: "modifiedTime"
+​​
+6: "broadcast"
+​​
+length: 7
+​​
+<prototype>: Array []
+​
+optionsIndex: null
+​
+optionsIndexFields: null
+​
+pack: "pokemon5e.i18n-test-actors"
+​
+packIndexed: true
+​
+<prototype>: Object { … }
+index.js:211:14
+---
+pokemon5e | Compendium i18n prototype verification 
+{
+  "settings": {
+    "dataLanguage": "en",
+    "compendiumKeys": false,
+    "debugMode": true
+  },
+  "interfaceLanguage": {
+    "before": "en",
+    "after": "en",
+    "unchanged": true
+  },
+  "pack": {
+    "collection": "pokemon5e.i18n-test-actors",
+    "documentName": "Actor",
+    "indexed": true,
+    "metadataUnchanged": true,
+    "indexUnchanged": true,
+    "indexBefore": [
+      {
+        "id": "i18nTestActor001",
+        "name": "Voltwhisk"
+      },
+      {
+        "id": "i18nTestActor002",
+        "name": "Calmstream"
+      },
+      {
+        "id": "i18nTestActor003",
+        "name": "Embercrest"
+      },
+      {
+        "id": "i18nTestActor004",
+        "name": "Sunbud"
+      },
+      {
+        "id": "i18nTestActor005",
+        "name": "Patchshade"
+      }
+    ],
+    "indexAfter": [
+      {
+        "id": "i18nTestActor001",
+        "name": "Voltwhisk"
+      },
+      {
+        "id": "i18nTestActor002",
+        "name": "Calmstream"
+      },
+      {
+        "id": "i18nTestActor003",
+        "name": "Embercrest"
+      },
+      {
+        "id": "i18nTestActor004",
+        "name": "Sunbud"
+      },
+      {
+        "id": "i18nTestActor005",
+        "name": "Patchshade"
+      }
+    ],
+    "cacheCountBefore": 0,
+    "cacheCountAfter": 5,
+    "cacheUnchanged": false,
+    "cacheBefore": [],
+    "cacheAfter": [
+      {
+        "id": "i18nTestActor001",
+        "name": "Voltwhisk",
+        "publicBiography": "At twilight, Voltwhisk's cheek fur glimmers with tiny static sparks. It naps among fern roots, where the night air keeps its coat lively.",
+        "semanticId": "pokemon5e.i18n-test.actor-01",
+        "stats": {
+          "coreVersion": "14.371",
+          "systemId": null,
+          "systemVersion": null,
+          "createdTime": null,
+          "modifiedTime": null,
+          "lastModifiedBy": null,
+          "compendiumSource": null,
+          "duplicateSource": null,
+          "exportSource": null
+        }
+      },
+      {
+        "id": "i18nTestActor002",
+        "name": "Calmstream",
+        "publicBiography": "Calmstream's floating ribbons trace slow circles through the air. Their gentle glow helps restless companions settle after a busy day.",
+        "semanticId": "pokemon5e.i18n-test.actor-02",
+        "stats": {
+          "coreVersion": "14.371",
+          "systemId": null,
+          "systemVersion": null,
+          "createdTime": null,
+          "modifiedTime": null,
+          "lastModifiedBy": null,
+          "compendiumSource": null,
+          "duplicateSource": null,
+          "exportSource": null
+        }
+      },
+      {
+        "id": "i18nTestActor003",
+        "name": "Embercrest",
+        "publicBiography": "Embercrest stores warmth in a ridge of dark scales along its back. One quick breath sends a golden flare dancing above its head.",
+        "semanticId": "pokemon5e.i18n-test.actor-03",
+        "stats": {
+          "coreVersion": "14.371",
+          "systemId": null,
+          "systemVersion": null,
+          "createdTime": null,
+          "modifiedTime": null,
+          "lastModifiedBy": null,
+          "compendiumSource": null,
+          "duplicateSource": null,
+          "exportSource": null
+        }
+      },
+      {
+        "id": "i18nTestActor004",
+        "name": "Sunbud",
+        "publicBiography": "A round green bud rests between Sunbud's shoulders, storing energy from bright days. After soaking up the morning sun, it can travel for hours without tiring.",
+        "semanticId": "pokemon5e.i18n-test.actor-04",
+        "stats": {
+          "coreVersion": "14.371",
+          "systemId": null,
+          "systemVersion": null,
+          "createdTime": null,
+          "modifiedTime": null,
+          "lastModifiedBy": null,
+          "compendiumSource": null,
+          "duplicateSource": null,
+          "exportSource": null
+        }
+      },
+      {
+        "id": "i18nTestActor005",
+        "name": "Patchshade",
+        "publicBiography": "Patchshade wears a loose hood stitched from fallen leaves and cloth scraps. It prefers quiet corners, where it practices keeping its patchwork hood neatly in place.",
+        "semanticId": "pokemon5e.i18n-test.actor-05",
+        "stats": {
+          "coreVersion": "14.371",
+          "systemId": null,
+          "systemVersion": null,
+          "createdTime": null,
+          "modifiedTime": null,
+          "lastModifiedBy": null,
+          "compendiumSource": null,
+          "duplicateSource": null,
+          "exportSource": null
+        }
+      }
+    ]
+  },
+  "packApps": {
+    "before": [
+      {
+        "application": "Compendium",
+        "id": "Compendium-pokemon5e_i18n-test-actors",
+        "rendered": true,
+        "text": "POKEMON5E.Compendiums.I18nTestActors POKEMON5E.Compendiums.I18nTestActors POKEMON5E.I18nTest.Actors.Actor01.Name POKEMON5E.I18nTest.Actors.Actor02.Name POKEMON5E.I18nTest.Actors.Actor03.Name POKEMON5E.I18nTest.Actors.Actor04.Name POKEMON5E.I18nTest.Actors.Actor05.Name"
+      }
+    ],
+    "afterLoad": [
+      {
+        "application": "Compendium",
+        "id": "Compendium-pokemon5e_i18n-test-actors",
+        "rendered": true,
+        "text": "POKEMON5E.Compendiums.I18nTestActors POKEMON5E.Compendiums.I18nTestActors POKEMON5E.I18nTest.Actors.Actor01.Name POKEMON5E.I18nTest.Actors.Actor02.Name POKEMON5E.I18nTest.Actors.Actor03.Name POKEMON5E.I18nTest.Actors.Actor04.Name POKEMON5E.I18nTest.Actors.Actor05.Name"
+      }
+    ],
+    "afterRender": [
+      {
+        "application": "Compendium",
+        "id": "Compendium-pokemon5e_i18n-test-actors",
+        "rendered": true,
+        "text": "POKEMON5E.Compendiums.I18nTestActors POKEMON5E.Compendiums.I18nTestActors POKEMON5E.I18nTest.Actors.Actor01.Name POKEMON5E.I18nTest.Actors.Actor02.Name POKEMON5E.I18nTest.Actors.Actor03.Name POKEMON5E.I18nTest.Actors.Actor04.Name POKEMON5E.I18nTest.Actors.Actor05.Name"
+      }
+    ]
+  },
+  "documentIndex": {
+    "before": {
+      "volt": [
+        {
+          "documentName": "Actor",
+          "uuid": "Compendium.pokemon5e.pokedex_bestiary.Actor.eaEJm2P8qZsNbiFh",
+          "pack": "pokemon5e.pokedex_bestiary",
+          "id": "eaEJm2P8qZsNbiFh",
+          "name": "Voltorb"
+        },
+        {
+          "documentName": "Actor",
+          "uuid": "Compendium.pokemon5e.pokedex_bestiary.Actor.Ps7SOUn9lxKsQYRR",
+          "pack": "pokemon5e.pokedex_bestiary",
+          "id": "Ps7SOUn9lxKsQYRR",
+          "name": "Voltorb (Hisui)"
+        }
+      ],
+      "voltwhisk": [],
+      "actor": [
+        {
+          "documentName": "Actor",
+          "uuid": "Actor.VFJzvEdP9VoBIQWR",
+          "pack": null,
+          "id": "VFJzvEdP9VoBIQWR",
+          "name": "Actor de prueba mínimo"
+        },
+        {
+          "documentName": "Actor",
+          "uuid": "Actor.x9FyC8OE5fV2XxIF",
+          "pack": null,
+          "id": "x9FyC8OE5fV2XxIF",
+          "name": "Actor de prueba mínimo2"
+        },
+        {
+          "documentName": "Actor",
+          "uuid": "Actor.bCfyDOC1EC5rBp7q",
+          "pack": null,
+          "id": "bCfyDOC1EC5rBp7q",
+          "name": "Este es el nombre del actor"
+        },
+        {
+          "documentName": "Actor",
+          "uuid": "Compendium.pokemon5e.i18n-test-actors.Actor.i18nTestActor001",
+          "pack": "pokemon5e.i18n-test-actors",
+          "id": "i18nTestActor001",
+          "name": "POKEMON5E.I18nTest.Actors.Actor01.Name"
+        },
+        {
+          "documentName": "Actor",
+          "uuid": "Compendium.pokemon5e.i18n-test-actors.Actor.i18nTestActor002",
+          "pack": "pokemon5e.i18n-test-actors",
+          "id": "i18nTestActor002",
+          "name": "POKEMON5E.I18nTest.Actors.Actor02.Name"
+        },
+        {
+          "documentName": "Actor",
+          "uuid": "Compendium.pokemon5e.i18n-test-actors.Actor.i18nTestActor003",
+          "pack": "pokemon5e.i18n-test-actors",
+          "id": "i18nTestActor003",
+          "name": "POKEMON5E.I18nTest.Actors.Actor03.Name"
+        },
+        {
+          "documentName": "Actor",
+          "uuid": "Compendium.pokemon5e.i18n-test-actors.Actor.i18nTestActor004",
+          "pack": "pokemon5e.i18n-test-actors",
+          "id": "i18nTestActor004",
+          "name": "POKEMON5E.I18nTest.Actors.Actor04.Name"
+        },
+        {
+          "documentName": "Actor",
+          "uuid": "Compendium.pokemon5e.i18n-test-actors.Actor.i18nTestActor005",
+          "pack": "pokemon5e.i18n-test-actors",
+          "id": "i18nTestActor005",
+          "name": "POKEMON5E.I18nTest.Actors.Actor05.Name"
+        }
+      ],
+      "id": [],
+      "keyPrefix": [
+        {
+          "documentName": "Actor",
+          "uuid": "Compendium.pokemon5e.i18n-test-actors.Actor.i18nTestActor001",
+          "pack": "pokemon5e.i18n-test-actors",
+          "id": "i18nTestActor001",
+          "name": "POKEMON5E.I18nTest.Actors.Actor01.Name"
+        },
+        {
+          "documentName": "Actor",
+          "uuid": "Compendium.pokemon5e.i18n-test-actors.Actor.i18nTestActor002",
+          "pack": "pokemon5e.i18n-test-actors",
+          "id": "i18nTestActor002",
+          "name": "POKEMON5E.I18nTest.Actors.Actor02.Name"
+        },
+        {
+          "documentName": "Actor",
+          "uuid": "Compendium.pokemon5e.i18n-test-actors.Actor.i18nTestActor003",
+          "pack": "pokemon5e.i18n-test-actors",
+          "id": "i18nTestActor003",
+          "name": "POKEMON5E.I18nTest.Actors.Actor03.Name"
+        },
+        {
+          "documentName": "Actor",
+          "uuid": "Compendium.pokemon5e.i18n-test-actors.Actor.i18nTestActor004",
+          "pack": "pokemon5e.i18n-test-actors",
+          "id": "i18nTestActor004",
+          "name": "POKEMON5E.I18nTest.Actors.Actor04.Name"
+        },
+        {
+          "documentName": "Actor",
+          "uuid": "Compendium.pokemon5e.i18n-test-actors.Actor.i18nTestActor005",
+          "pack": "pokemon5e.i18n-test-actors",
+          "id": "i18nTestActor005",
+          "name": "POKEMON5E.I18nTest.Actors.Actor05.Name"
+        }
+      ]
+    },
+    "afterLoad": {
+      "volt": [
+        {
+          "documentName": "Actor",
+          "uuid": "Compendium.pokemon5e.pokedex_bestiary.Actor.eaEJm2P8qZsNbiFh",
+          "pack": "pokemon5e.pokedex_bestiary",
+          "id": "eaEJm2P8qZsNbiFh",
+          "name": "Voltorb"
+        },
+        {
+          "documentName": "Actor",
+          "uuid": "Compendium.pokemon5e.pokedex_bestiary.Actor.Ps7SOUn9lxKsQYRR",
+          "pack": "pokemon5e.pokedex_bestiary",
+          "id": "Ps7SOUn9lxKsQYRR",
+          "name": "Voltorb (Hisui)"
+        }
+      ],
+      "voltwhisk": [],
+      "actor": [
+        {
+          "documentName": "Actor",
+          "uuid": "Actor.VFJzvEdP9VoBIQWR",
+          "pack": null,
+          "id": "VFJzvEdP9VoBIQWR",
+          "name": "Actor de prueba mínimo"
+        },
+        {
+          "documentName": "Actor",
+          "uuid": "Actor.x9FyC8OE5fV2XxIF",
+          "pack": null,
+          "id": "x9FyC8OE5fV2XxIF",
+          "name": "Actor de prueba mínimo2"
+        },
+        {
+          "documentName": "Actor",
+          "uuid": "Actor.bCfyDOC1EC5rBp7q",
+          "pack": null,
+          "id": "bCfyDOC1EC5rBp7q",
+          "name": "Este es el nombre del actor"
+        },
+        {
+          "documentName": "Actor",
+          "uuid": "Compendium.pokemon5e.i18n-test-actors.Actor.i18nTestActor001",
+          "pack": "pokemon5e.i18n-test-actors",
+          "id": "i18nTestActor001",
+          "name": "POKEMON5E.I18nTest.Actors.Actor01.Name"
+        },
+        {
+          "documentName": "Actor",
+          "uuid": "Compendium.pokemon5e.i18n-test-actors.Actor.i18nTestActor002",
+          "pack": "pokemon5e.i18n-test-actors",
+          "id": "i18nTestActor002",
+          "name": "POKEMON5E.I18nTest.Actors.Actor02.Name"
+        },
+        {
+          "documentName": "Actor",
+          "uuid": "Compendium.pokemon5e.i18n-test-actors.Actor.i18nTestActor003",
+          "pack": "pokemon5e.i18n-test-actors",
+          "id": "i18nTestActor003",
+          "name": "POKEMON5E.I18nTest.Actors.Actor03.Name"
+        },
+        {
+          "documentName": "Actor",
+          "uuid": "Compendium.pokemon5e.i18n-test-actors.Actor.i18nTestActor004",
+          "pack": "pokemon5e.i18n-test-actors",
+          "id": "i18nTestActor004",
+          "name": "POKEMON5E.I18nTest.Actors.Actor04.Name"
+        },
+        {
+          "documentName": "Actor",
+          "uuid": "Compendium.pokemon5e.i18n-test-actors.Actor.i18nTestActor005",
+          "pack": "pokemon5e.i18n-test-actors",
+          "id": "i18nTestActor005",
+          "name": "POKEMON5E.I18nTest.Actors.Actor05.Name"
+        }
+      ],
+      "id": [],
+      "keyPrefix": [
+        {
+          "documentName": "Actor",
+          "uuid": "Compendium.pokemon5e.i18n-test-actors.Actor.i18nTestActor001",
+          "pack": "pokemon5e.i18n-test-actors",
+          "id": "i18nTestActor001",
+          "name": "POKEMON5E.I18nTest.Actors.Actor01.Name"
+        },
+        {
+          "documentName": "Actor",
+          "uuid": "Compendium.pokemon5e.i18n-test-actors.Actor.i18nTestActor002",
+          "pack": "pokemon5e.i18n-test-actors",
+          "id": "i18nTestActor002",
+          "name": "POKEMON5E.I18nTest.Actors.Actor02.Name"
+        },
+        {
+          "documentName": "Actor",
+          "uuid": "Compendium.pokemon5e.i18n-test-actors.Actor.i18nTestActor003",
+          "pack": "pokemon5e.i18n-test-actors",
+          "id": "i18nTestActor003",
+          "name": "POKEMON5E.I18nTest.Actors.Actor03.Name"
+        },
+        {
+          "documentName": "Actor",
+          "uuid": "Compendium.pokemon5e.i18n-test-actors.Actor.i18nTestActor004",
+          "pack": "pokemon5e.i18n-test-actors",
+          "id": "i18nTestActor004",
+          "name": "POKEMON5E.I18nTest.Actors.Actor04.Name"
+        },
+        {
+          "documentName": "Actor",
+          "uuid": "Compendium.pokemon5e.i18n-test-actors.Actor.i18nTestActor005",
+          "pack": "pokemon5e.i18n-test-actors",
+          "id": "i18nTestActor005",
+          "name": "POKEMON5E.I18nTest.Actors.Actor05.Name"
+        }
+      ]
+    },
+    "afterReplace": {
+      "volt": [
+        {
+          "documentName": "Actor",
+          "uuid": "Compendium.pokemon5e.pokedex_bestiary.Actor.eaEJm2P8qZsNbiFh",
+          "pack": "pokemon5e.pokedex_bestiary",
+          "id": "eaEJm2P8qZsNbiFh",
+          "name": "Voltorb"
+        },
+        {
+          "documentName": "Actor",
+          "uuid": "Compendium.pokemon5e.i18n-test-actors.Actor.i18nTestActor001",
+          "pack": "pokemon5e.i18n-test-actors",
+          "id": "i18nTestActor001",
+          "name": "Voltwhisk"
+        },
+        {
+          "documentName": "Actor",
+          "uuid": "Compendium.pokemon5e.pokedex_bestiary.Actor.Ps7SOUn9lxKsQYRR",
+          "pack": "pokemon5e.pokedex_bestiary",
+          "id": "Ps7SOUn9lxKsQYRR",
+          "name": "Voltorb (Hisui)"
+        }
+      ],
+      "voltwhisk": [
+        {
+          "documentName": "Actor",
+          "uuid": "Compendium.pokemon5e.i18n-test-actors.Actor.i18nTestActor001",
+          "pack": "pokemon5e.i18n-test-actors",
+          "id": "i18nTestActor001",
+          "name": "Voltwhisk"
+        }
+      ],
+      "actor": [
+        {
+          "documentName": "Actor",
+          "uuid": "Actor.VFJzvEdP9VoBIQWR",
+          "pack": null,
+          "id": "VFJzvEdP9VoBIQWR",
+          "name": "Actor de prueba mínimo"
+        },
+        {
+          "documentName": "Actor",
+          "uuid": "Actor.x9FyC8OE5fV2XxIF",
+          "pack": null,
+          "id": "x9FyC8OE5fV2XxIF",
+          "name": "Actor de prueba mínimo2"
+        },
+        {
+          "documentName": "Actor",
+          "uuid": "Actor.bCfyDOC1EC5rBp7q",
+          "pack": null,
+          "id": "bCfyDOC1EC5rBp7q",
+          "name": "Este es el nombre del actor"
+        }
+      ],
+      "id": [],
+      "keyPrefix": []
+    },
+    "afterRender": {
+      "volt": [
+        {
+          "documentName": "Actor",
+          "uuid": "Compendium.pokemon5e.pokedex_bestiary.Actor.eaEJm2P8qZsNbiFh",
+          "pack": "pokemon5e.pokedex_bestiary",
+          "id": "eaEJm2P8qZsNbiFh",
+          "name": "Voltorb"
+        },
+        {
+          "documentName": "Actor",
+          "uuid": "Compendium.pokemon5e.i18n-test-actors.Actor.i18nTestActor001",
+          "pack": "pokemon5e.i18n-test-actors",
+          "id": "i18nTestActor001",
+          "name": "Voltwhisk"
+        },
+        {
+          "documentName": "Actor",
+          "uuid": "Compendium.pokemon5e.pokedex_bestiary.Actor.Ps7SOUn9lxKsQYRR",
+          "pack": "pokemon5e.pokedex_bestiary",
+          "id": "Ps7SOUn9lxKsQYRR",
+          "name": "Voltorb (Hisui)"
+        }
+      ],
+      "voltwhisk": [
+        {
+          "documentName": "Actor",
+          "uuid": "Compendium.pokemon5e.i18n-test-actors.Actor.i18nTestActor001",
+          "pack": "pokemon5e.i18n-test-actors",
+          "id": "i18nTestActor001",
+          "name": "Voltwhisk"
+        }
+      ],
+      "actor": [
+        {
+          "documentName": "Actor",
+          "uuid": "Actor.VFJzvEdP9VoBIQWR",
+          "pack": null,
+          "id": "VFJzvEdP9VoBIQWR",
+          "name": "Actor de prueba mínimo"
+        },
+        {
+          "documentName": "Actor",
+          "uuid": "Actor.x9FyC8OE5fV2XxIF",
+          "pack": null,
+          "id": "x9FyC8OE5fV2XxIF",
+          "name": "Actor de prueba mínimo2"
+        },
+        {
+          "documentName": "Actor",
+          "uuid": "Actor.bCfyDOC1EC5rBp7q",
+          "pack": null,
+          "id": "bCfyDOC1EC5rBp7q",
+          "name": "Este es el nombre del actor"
+        }
+      ],
+      "id": [],
+      "keyPrefix": []
+    }
+  },
+  "refreshProbe": {
+    "replaceDocument": {
+      "before": {
+        "volt": [
+          {
+            "documentName": "Actor",
+            "uuid": "Compendium.pokemon5e.pokedex_bestiary.Actor.eaEJm2P8qZsNbiFh",
+            "pack": "pokemon5e.pokedex_bestiary",
+            "id": "eaEJm2P8qZsNbiFh",
+            "name": "Voltorb"
+          },
+          {
+            "documentName": "Actor",
+            "uuid": "Compendium.pokemon5e.pokedex_bestiary.Actor.Ps7SOUn9lxKsQYRR",
+            "pack": "pokemon5e.pokedex_bestiary",
+            "id": "Ps7SOUn9lxKsQYRR",
+            "name": "Voltorb (Hisui)"
+          }
+        ],
+        "voltwhisk": [],
+        "actor": [
+          {
+            "documentName": "Actor",
+            "uuid": "Actor.VFJzvEdP9VoBIQWR",
+            "pack": null,
+            "id": "VFJzvEdP9VoBIQWR",
+            "name": "Actor de prueba mínimo"
+          },
+          {
+            "documentName": "Actor",
+            "uuid": "Actor.x9FyC8OE5fV2XxIF",
+            "pack": null,
+            "id": "x9FyC8OE5fV2XxIF",
+            "name": "Actor de prueba mínimo2"
+          },
+          {
+            "documentName": "Actor",
+            "uuid": "Actor.bCfyDOC1EC5rBp7q",
+            "pack": null,
+            "id": "bCfyDOC1EC5rBp7q",
+            "name": "Este es el nombre del actor"
+          },
+          {
+            "documentName": "Actor",
+            "uuid": "Compendium.pokemon5e.i18n-test-actors.Actor.i18nTestActor001",
+            "pack": "pokemon5e.i18n-test-actors",
+            "id": "i18nTestActor001",
+            "name": "POKEMON5E.I18nTest.Actors.Actor01.Name"
+          },
+          {
+            "documentName": "Actor",
+            "uuid": "Compendium.pokemon5e.i18n-test-actors.Actor.i18nTestActor002",
+            "pack": "pokemon5e.i18n-test-actors",
+            "id": "i18nTestActor002",
+            "name": "POKEMON5E.I18nTest.Actors.Actor02.Name"
+          },
+          {
+            "documentName": "Actor",
+            "uuid": "Compendium.pokemon5e.i18n-test-actors.Actor.i18nTestActor003",
+            "pack": "pokemon5e.i18n-test-actors",
+            "id": "i18nTestActor003",
+            "name": "POKEMON5E.I18nTest.Actors.Actor03.Name"
+          },
+          {
+            "documentName": "Actor",
+            "uuid": "Compendium.pokemon5e.i18n-test-actors.Actor.i18nTestActor004",
+            "pack": "pokemon5e.i18n-test-actors",
+            "id": "i18nTestActor004",
+            "name": "POKEMON5E.I18nTest.Actors.Actor04.Name"
+          },
+          {
+            "documentName": "Actor",
+            "uuid": "Compendium.pokemon5e.i18n-test-actors.Actor.i18nTestActor005",
+            "pack": "pokemon5e.i18n-test-actors",
+            "id": "i18nTestActor005",
+            "name": "POKEMON5E.I18nTest.Actors.Actor05.Name"
+          }
+        ],
+        "id": [],
+        "keyPrefix": [
+          {
+            "documentName": "Actor",
+            "uuid": "Compendium.pokemon5e.i18n-test-actors.Actor.i18nTestActor001",
+            "pack": "pokemon5e.i18n-test-actors",
+            "id": "i18nTestActor001",
+            "name": "POKEMON5E.I18nTest.Actors.Actor01.Name"
+          },
+          {
+            "documentName": "Actor",
+            "uuid": "Compendium.pokemon5e.i18n-test-actors.Actor.i18nTestActor002",
+            "pack": "pokemon5e.i18n-test-actors",
+            "id": "i18nTestActor002",
+            "name": "POKEMON5E.I18nTest.Actors.Actor02.Name"
+          },
+          {
+            "documentName": "Actor",
+            "uuid": "Compendium.pokemon5e.i18n-test-actors.Actor.i18nTestActor003",
+            "pack": "pokemon5e.i18n-test-actors",
+            "id": "i18nTestActor003",
+            "name": "POKEMON5E.I18nTest.Actors.Actor03.Name"
+          },
+          {
+            "documentName": "Actor",
+            "uuid": "Compendium.pokemon5e.i18n-test-actors.Actor.i18nTestActor004",
+            "pack": "pokemon5e.i18n-test-actors",
+            "id": "i18nTestActor004",
+            "name": "POKEMON5E.I18nTest.Actors.Actor04.Name"
+          },
+          {
+            "documentName": "Actor",
+            "uuid": "Compendium.pokemon5e.i18n-test-actors.Actor.i18nTestActor005",
+            "pack": "pokemon5e.i18n-test-actors",
+            "id": "i18nTestActor005",
+            "name": "POKEMON5E.I18nTest.Actors.Actor05.Name"
+          }
+        ]
+      },
+      "after": {
+        "volt": [
+          {
+            "documentName": "Actor",
+            "uuid": "Compendium.pokemon5e.pokedex_bestiary.Actor.eaEJm2P8qZsNbiFh",
+            "pack": "pokemon5e.pokedex_bestiary",
+            "id": "eaEJm2P8qZsNbiFh",
+            "name": "Voltorb"
+          },
+          {
+            "documentName": "Actor",
+            "uuid": "Compendium.pokemon5e.i18n-test-actors.Actor.i18nTestActor001",
+            "pack": "pokemon5e.i18n-test-actors",
+            "id": "i18nTestActor001",
+            "name": "Voltwhisk"
+          },
+          {
+            "documentName": "Actor",
+            "uuid": "Compendium.pokemon5e.pokedex_bestiary.Actor.Ps7SOUn9lxKsQYRR",
+            "pack": "pokemon5e.pokedex_bestiary",
+            "id": "Ps7SOUn9lxKsQYRR",
+            "name": "Voltorb (Hisui)"
+          }
+        ],
+        "voltwhisk": [
+          {
+            "documentName": "Actor",
+            "uuid": "Compendium.pokemon5e.i18n-test-actors.Actor.i18nTestActor001",
+            "pack": "pokemon5e.i18n-test-actors",
+            "id": "i18nTestActor001",
+            "name": "Voltwhisk"
+          }
+        ],
+        "actor": [
+          {
+            "documentName": "Actor",
+            "uuid": "Actor.VFJzvEdP9VoBIQWR",
+            "pack": null,
+            "id": "VFJzvEdP9VoBIQWR",
+            "name": "Actor de prueba mínimo"
+          },
+          {
+            "documentName": "Actor",
+            "uuid": "Actor.x9FyC8OE5fV2XxIF",
+            "pack": null,
+            "id": "x9FyC8OE5fV2XxIF",
+            "name": "Actor de prueba mínimo2"
+          },
+          {
+            "documentName": "Actor",
+            "uuid": "Actor.bCfyDOC1EC5rBp7q",
+            "pack": null,
+            "id": "bCfyDOC1EC5rBp7q",
+            "name": "Este es el nombre del actor"
+          }
+        ],
+        "id": [],
+        "keyPrefix": []
+      },
+      "errors": []
+    },
+    "render": {
+      "before": [
+        {
+          "application": "Compendium",
+          "id": "Compendium-pokemon5e_i18n-test-actors",
+          "rendered": true,
+          "text": "POKEMON5E.Compendiums.I18nTestActors POKEMON5E.Compendiums.I18nTestActors POKEMON5E.I18nTest.Actors.Actor01.Name POKEMON5E.I18nTest.Actors.Actor02.Name POKEMON5E.I18nTest.Actors.Actor03.Name POKEMON5E.I18nTest.Actors.Actor04.Name POKEMON5E.I18nTest.Actors.Actor05.Name"
+        }
+      ],
+      "after": [
+        {
+          "application": "Compendium",
+          "id": "Compendium-pokemon5e_i18n-test-actors",
+          "rendered": true,
+          "text": "POKEMON5E.Compendiums.I18nTestActors POKEMON5E.Compendiums.I18nTestActors POKEMON5E.I18nTest.Actors.Actor01.Name POKEMON5E.I18nTest.Actors.Actor02.Name POKEMON5E.I18nTest.Actors.Actor03.Name POKEMON5E.I18nTest.Actors.Actor04.Name POKEMON5E.I18nTest.Actors.Actor05.Name"
+        }
+      ],
+      "errors": []
+    },
+    "stateAfterRefresh": {
+      "metadataUnchanged": true,
+      "indexUnchanged": true,
+      "cacheUnchanged": false,
+      "worldActorsUnchanged": true
+    }
+  },
+  "worldActors": {
+    "countBefore": 3,
+    "countAfter": 3,
+    "unchanged": true
+  },
+  "testActors": [
+    {
+      "id": "i18nTestActor001",
+      "name": "Voltwhisk",
+      "publicBiography": "At twilight, Voltwhisk's cheek fur glimmers with tiny static sparks. It naps among fern roots, where the night air keeps its coat lively.",
+      "semanticId": "pokemon5e.i18n-test.actor-01",
+      "stats": {
+        "coreVersion": "14.371",
+        "systemId": null,
+        "systemVersion": null,
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "id": "i18nTestActor002",
+      "name": "Calmstream",
+      "publicBiography": "Calmstream's floating ribbons trace slow circles through the air. Their gentle glow helps restless companions settle after a busy day.",
+      "semanticId": "pokemon5e.i18n-test.actor-02",
+      "stats": {
+        "coreVersion": "14.371",
+        "systemId": null,
+        "systemVersion": null,
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "id": "i18nTestActor003",
+      "name": "Embercrest",
+      "publicBiography": "Embercrest stores warmth in a ridge of dark scales along its back. One quick breath sends a golden flare dancing above its head.",
+      "semanticId": "pokemon5e.i18n-test.actor-03",
+      "stats": {
+        "coreVersion": "14.371",
+        "systemId": null,
+        "systemVersion": null,
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "id": "i18nTestActor004",
+      "name": "Sunbud",
+      "publicBiography": "A round green bud rests between Sunbud's shoulders, storing energy from bright days. After soaking up the morning sun, it can travel for hours without tiring.",
+      "semanticId": "pokemon5e.i18n-test.actor-04",
+      "stats": {
+        "coreVersion": "14.371",
+        "systemId": null,
+        "systemVersion": null,
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    },
+    {
+      "id": "i18nTestActor005",
+      "name": "Patchshade",
+      "publicBiography": "Patchshade wears a loose hood stitched from fallen leaves and cloth scraps. It prefers quiet corners, where it practices keeping its patchwork hood neatly in place.",
+      "semanticId": "pokemon5e.i18n-test.actor-05",
+      "stats": {
+        "coreVersion": "14.371",
+        "systemId": null,
+        "systemVersion": null,
+        "createdTime": null,
+        "modifiedTime": null,
+        "lastModifiedBy": null,
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null
+      }
+    }
+  ]
+}
+foundry.mjs line 53756 > AsyncFunction:220:10
+---
+
+No saltó ningún error.
