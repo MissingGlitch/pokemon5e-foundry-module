@@ -12,5 +12,15 @@
 	"POKEMON5E.Settings.DataLanguage.French": "Francês",
 	"POKEMON5E.Settings.DataLanguage.Italian": "Italiano",
 	"POKEMON5E.Settings.DataLanguage.PortugueseBR": "Português (Brasil)",
-	"POKEMON5E.Settings.DataLanguage.Russian": "Russo"
+	"POKEMON5E.Settings.DataLanguage.Russian": "Russo",
+	"POKEMON5E.I18nTest.Actors.Actor01.Name": "Faíscabigode",
+	"POKEMON5E.I18nTest.Actors.Actor01.Biography.Public": "Ao anoitecer, os pelos de suas bochechas brilham com pequenas faíscas. Gosta de cochilar entre raízes de samambaia, onde a brisa noturna renova sua energia.",
+	"POKEMON5E.I18nTest.Actors.Actor02.Name": "Fita Serena",
+	"POKEMON5E.I18nTest.Actors.Actor02.Biography.Public": "As fitas de Fita Serena desenham círculos lentos no ar. Seu brilho suave ajuda a acalmar quem está por perto depois de um dia agitado.",
+	"POKEMON5E.I18nTest.Actors.Actor03.Name": "Crista de Brasa",
+	"POKEMON5E.I18nTest.Actors.Actor03.Biography.Public": "Crista de Brasa armazena calor numa fileira de escamas escuras ao longo do dorso. Ao soltar o ar, faz uma labareda dourada dançar por um instante acima da cabeça.",
+	"POKEMON5E.I18nTest.Actors.Actor04.Name": "Broto Solar",
+	"POKEMON5E.I18nTest.Actors.Actor04.Biography.Public": "Um botão verde e arredondado cresce entre os ombros de Broto Solar e guarda energia dos dias ensolarados. Depois de tomar o sol da manhã, consegue viajar por horas sem se cansar.",
+	"POKEMON5E.I18nTest.Actors.Actor05.Name": "Sombra de Retalhos",
+	"POKEMON5E.I18nTest.Actors.Actor05.Biography.Public": "Sombra de Retalhos usa um capuz folgado, costurado com folhas caídas e pedaços de tecido. Prefere cantos tranquilos, onde ajeita com cuidado seu disfarce remendado."
 }

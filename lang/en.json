@@ -12,5 +12,15 @@
 	"POKEMON5E.Settings.DataLanguage.French": "French",
 	"POKEMON5E.Settings.DataLanguage.Italian": "Italian",
 	"POKEMON5E.Settings.DataLanguage.PortugueseBR": "Portuguese (Brazil)",
-	"POKEMON5E.Settings.DataLanguage.Russian": "Russian"
+	"POKEMON5E.Settings.DataLanguage.Russian": "Russian",
+	"POKEMON5E.I18nTest.Actors.Actor01.Name": "Voltwhisk",
+	"POKEMON5E.I18nTest.Actors.Actor01.Biography.Public": "At twilight, Voltwhisk's cheek fur glimmers with tiny static sparks. It naps among fern roots, where the night air keeps its coat lively.",
+	"POKEMON5E.I18nTest.Actors.Actor02.Name": "Calmstream",
+	"POKEMON5E.I18nTest.Actors.Actor02.Biography.Public": "Calmstream's floating ribbons trace slow circles through the air. Their gentle glow helps restless companions settle after a busy day.",
+	"POKEMON5E.I18nTest.Actors.Actor03.Name": "Embercrest",
+	"POKEMON5E.I18nTest.Actors.Actor03.Biography.Public": "Embercrest stores warmth in a ridge of dark scales along its back. One quick breath sends a golden flare dancing above its head.",
+	"POKEMON5E.I18nTest.Actors.Actor04.Name": "Sunbud",
+	"POKEMON5E.I18nTest.Actors.Actor04.Biography.Public": "A round green bud rests between Sunbud's shoulders, storing energy from bright days. After soaking up the morning sun, it can travel for hours without tiring.",
+	"POKEMON5E.I18nTest.Actors.Actor05.Name": "Patchshade",
+	"POKEMON5E.I18nTest.Actors.Actor05.Biography.Public": "Patchshade wears a loose hood stitched from fallen leaves and cloth scraps. It prefers quiet corners, where it practices keeping its patchwork hood neatly in place."
 }

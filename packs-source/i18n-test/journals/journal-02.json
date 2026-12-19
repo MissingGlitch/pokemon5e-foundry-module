@@ -1,0 +1,16 @@
+{
+	"_id": "i18n-test-journal-02",
+	"name": "POKEMON5E.I18nTest.Journals.Journal02.Name",
+	"pages": [],
+	"categories": [],
+	"folder": null,
+	"sort": 0,
+	"ownership": {},
+	"flags": {
+		"pokemon5e": {
+			"i18n": {
+				"semanticId": "pokemon5e.i18n-test.journal-02"
+			}
+		}
+	}
+}

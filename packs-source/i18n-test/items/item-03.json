@@ -1,0 +1,18 @@
+{
+	"_id": "i18n-test-item-03",
+	"name": "POKEMON5E.I18nTest.Items.Item03.Name",
+	"type": "feat",
+	"img": "",
+	"system": {},
+	"effects": [],
+	"folder": null,
+	"sort": 0,
+	"ownership": {},
+	"flags": {
+		"pokemon5e": {
+			"i18n": {
+				"semanticId": "pokemon5e.i18n-test.item-03"
+			}
+		}
+	}
+}

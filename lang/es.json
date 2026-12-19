@@ -12,5 +12,15 @@
 	"POKEMON5E.Settings.DataLanguage.French": "Francés",
 	"POKEMON5E.Settings.DataLanguage.Italian": "Italiano",
 	"POKEMON5E.Settings.DataLanguage.PortugueseBR": "Portugués (Brasil)",
-	"POKEMON5E.Settings.DataLanguage.Russian": "Ruso"
+	"POKEMON5E.Settings.DataLanguage.Russian": "Ruso",
+	"POKEMON5E.I18nTest.Actors.Actor01.Name": "Chisporrostro",
+	"POKEMON5E.I18nTest.Actors.Actor01.Biography.Public": "Al caer la tarde, el pelaje de sus mejillas destella con diminutas chispas. Suele dormitar entre raíces de helecho, donde la brisa nocturna le renueva el ánimo.",
+	"POKEMON5E.I18nTest.Actors.Actor02.Name": "Cintaserena",
+	"POKEMON5E.I18nTest.Actors.Actor02.Biography.Public": "Las cintas de Cintaserena dibujan círculos lentos en el aire. Su brillo tenue tranquiliza a quienes la acompañan después de un día agitado.",
+	"POKEMON5E.I18nTest.Actors.Actor03.Name": "Crestabrasa",
+	"POKEMON5E.I18nTest.Actors.Actor03.Biography.Public": "Crestabrasa conserva el calor en una hilera de escamas oscuras sobre el lomo. Al exhalar, una llamarada dorada baila brevemente sobre su cabeza.",
+	"POKEMON5E.I18nTest.Actors.Actor04.Name": "Brotesol",
+	"POKEMON5E.I18nTest.Actors.Actor04.Biography.Public": "Entre los hombros de Brotesol crece un brote redondo que guarda energía de los días soleados. Después de tomar el sol por la mañana, puede viajar durante horas sin agotarse.",
+	"POKEMON5E.I18nTest.Actors.Actor05.Name": "Sombrazurcida",
+	"POKEMON5E.I18nTest.Actors.Actor05.Biography.Public": "Sombrazurcida lleva una capucha holgada cosida con hojas caídas y retazos de tela. Busca rincones tranquilos para practicar cómo mantener su atuendo remendado en orden."
 }

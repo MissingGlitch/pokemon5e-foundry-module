@@ -1,0 +1,20 @@
+{
+	"_key": "!actors!i18nTestActor001",
+	"_id": "i18nTestActor001",
+	"name": "POKEMON5E.I18nTest.Actors.Actor01.Name",
+	"type": "npc",
+	"system": {
+		"details": {
+			"biography": {
+				"public": "POKEMON5E.I18nTest.Actors.Actor01.Biography.Public"
+			}
+		}
+	},
+	"flags": {
+		"pokemon5e": {
+			"i18n": {
+				"semanticId": "pokemon5e.i18n-test.actor-01"
+			}
+		}
+	}
+}

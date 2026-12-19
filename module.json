@@ -2,7 +2,7 @@
 	"id": "pokemon5e",
 	"title": "Pokémon 5e",
 	"description": "(BETA VERSION) Everything you need to play Pokémon 5e: Pokémon Bestiary, Items, Moves, Types, Trainer Class, and more!",
-	"version": "0.13.0",
+	"version": "1.0.0",
 	"esmodules": ["src/main.js"],
 	"styles": ["styles/main.css"],
 	"packFolders": [
@@ -24,6 +24,16 @@
 					"color": "#ffcc01"
 				}
 			]
+		},
+		{
+			"name": "POKEMON5E.Compendiums.I18nTestFolder",
+			"sorting": "a",
+			"packs": [
+				"i18n-test-actors",
+				"i18n-test-items",
+				"i18n-test-journals"
+			],
+			"color": "#ffcc01"
 		}
 	],
 	"packs": [
@@ -67,6 +77,27 @@
 			"label": "Pokémon Features",
 			"path": "./packs/pokemon_features",
 			"type": "Item",
+			"system": "dnd5e"
+		},
+		{
+			"name": "i18n-test-actors",
+			"label": "POKEMON5E.Compendiums.I18nTestActors",
+			"path": "./packs/i18n-test/actors",
+			"type": "Actor",
+			"system": "dnd5e"
+		},
+		{
+			"name": "i18n-test-items",
+			"label": "POKEMON5E.Compendiums.I18nTestItems",
+			"path": "./packs/i18n-test/items",
+			"type": "Item",
+			"system": "dnd5e"
+		},
+		{
+			"name": "i18n-test-journals",
+			"label": "POKEMON5E.Compendiums.I18nTestJournals",
+			"path": "./packs/i18n-test/journals",
+			"type": "JournalEntry",
 			"system": "dnd5e"
 		}
 	],
@@ -136,5 +167,5 @@
 	],
 	"url": "https://github.com/MissingGlitch/pokemon5e-foundry-module",
 	"manifest": "https://github.com/MissingGlitch/pokemon5e-foundry-module/releases/latest/download/module.json",
-	"download": "https://github.com/MissingGlitch/pokemon5e-foundry-module/releases/download/0.13.0/module.zip"
+	"download": "https://github.com/MissingGlitch/pokemon5e-foundry-module/releases/download/1.0.0/module.zip"
 }
