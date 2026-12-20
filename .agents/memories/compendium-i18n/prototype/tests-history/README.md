@@ -1,5 +1,7 @@
 # Foundry i18n prototype: runtime test notes
 
+> HISTORICAL — frozen prototype evidence. Do not edit; live memory: [`../../CURRENT.memory.md`](../../CURRENT.memory.md). Macro snapshots per result: [`../macro-history/README.md`](../macro-history/README.md).
+
 These notes summarize human-run Foundry v14.371 checks (Results 1–11) and automated validation (task 3.9). Each summary records the goal, observations, and limitations; original console reports are preserved in [`original-results/`](original-results/).
 
 | Result        | Summary                                                                                   | Original report                                                                   |

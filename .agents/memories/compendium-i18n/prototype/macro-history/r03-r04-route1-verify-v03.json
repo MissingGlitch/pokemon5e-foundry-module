@@ -1,0 +1,30 @@
+{
+  "folder": "HZw1blp9QCu8YTLj",
+  "name": "verify v3",
+  "type": "script",
+  "approver": null,
+  "img": "icons/svg/dice-target.svg",
+  "scope": "global",
+  "command": "// Captures read-only Foundry runtime observations for the compendium i18n prototype.\n\n(async () => {\n\tconst pack = game.packs.get('pokemon5e.i18n-test-actors');\n\tif (!pack) throw new Error('The i18n test Actor pack is not available.');\n\n\tconst snapshotCollection = (collection) =>\n\t\tcollection.contents\n\t\t\t.map((entry) => {\n\t\t\t\tconst data =\n\t\t\t\t\ttypeof entry.toObject === 'function' ? entry.toObject() : entry;\n\t\t\t\treturn {\n\t\t\t\t\tid: data._id,\n\t\t\t\t\tname: data.name,\n\t\t\t\t\tpublicBiography: data.system?.details?.biography?.public,\n\t\t\t\t\tsemanticId: data.flags?.pokemon5e?.i18n?.semanticId,\n\t\t\t\t\tstats: data._stats\n\t\t\t\t};\n\t\t\t})\n\t\t\t.sort((left, right) =>\n\t\t\t\tString(left.id).localeCompare(String(right.id))\n\t\t\t);\n\n\tconst interfaceLanguageBefore = game.i18n.lang;\n\tconst worldActorsBefore = game.actors.contents\n\t\t.map((actor) => actor.toObject())\n\t\t.sort((left, right) => left._id.localeCompare(right._id));\n\n\tawait pack.getIndex();\n\n\tconst packMetadataBefore = JSON.stringify({\n\t\tcollection: pack.collection,\n\t\tdocumentName: pack.documentName,\n\t\ttitle: pack.title,\n\t\tindexFields: [...pack.indexFields],\n\t\tindexed: pack.indexed\n\t});\n\tconst packIndexBefore = snapshotCollection(pack.index);\n\tconst packCacheBefore = snapshotCollection(pack);\n\n\tconst actors = await pack.getDocuments();\n\tconst packMetadataAfter = JSON.stringify({\n\t\tcollection: pack.collection,\n\t\tdocumentName: pack.documentName,\n\t\ttitle: pack.title,\n\t\tindexFields: [...pack.indexFields],\n\t\tindexed: pack.indexed\n\t});\n\tconst packIndexAfter = snapshotCollection(pack.index);\n\tconst packCacheAfter = snapshotCollection(pack);\n\tconst worldActorsAfter = game.actors.contents\n\t\t.map((actor) => actor.toObject())\n\t\t.sort((left, right) => left._id.localeCompare(right._id));\n\n\tconst report = {\n\t\tsettings: {\n\t\t\tdataLanguage: game.settings.get('pokemon5e', 'dataLanguage'),\n\t\t\tcompendiumKeys: game.settings.get('pokemon5e', 'compendiumKeys'),\n\t\t\tdebugMode: game.settings.get('pokemon5e', 'debugMode')\n\t\t},\n\t\tinterfaceLanguage: {\n\t\t\tbefore: interfaceLanguageBefore,\n\t\t\tafter: game.i18n.lang,\n\t\t\tunchanged: interfaceLanguageBefore === game.i18n.lang\n\t\t},\n\t\tpack: {\n\t\t\tcollection: pack.collection,\n\t\t\tdocumentName: pack.documentName,\n\t\t\tindexed: pack.indexed,\n\t\t\tmetadataUnchanged: packMetadataBefore === packMetadataAfter,\n\t\t\tindexUnchanged:\n\t\t\t\tJSON.stringify(packIndexBefore) === JSON.stringify(packIndexAfter),\n\t\t\tindexBefore: packIndexBefore,\n\t\t\tindexAfter: packIndexAfter,\n\t\t\tcacheCountBefore: packCacheBefore.length,\n\t\t\tcacheCountAfter: packCacheAfter.length,\n\t\t\tcacheUnchanged:\n\t\t\t\tJSON.stringify(packCacheBefore) === JSON.stringify(packCacheAfter),\n\t\t\tcacheBefore: packCacheBefore,\n\t\t\tcacheAfter: packCacheAfter\n\t\t},\n\t\tworldActors: {\n\t\t\tcountBefore: worldActorsBefore.length,\n\t\t\tcountAfter: worldActorsAfter.length,\n\t\t\tunchanged:\n\t\t\t\tJSON.stringify(worldActorsBefore) === JSON.stringify(worldActorsAfter)\n\t\t},\n\t\ttestActors: actors.map((actor) => {\n\t\t\tconst data = actor.toObject();\n\t\t\treturn {\n\t\t\t\tid: data._id,\n\t\t\t\tname: data.name,\n\t\t\t\tpublicBiography: data.system?.details?.biography?.public,\n\t\t\t\tsemanticId: data.flags?.pokemon5e?.i18n?.semanticId,\n\t\t\t\tstats: data._stats\n\t\t\t};\n\t\t})\n\t};\n\n\tconsole.info(\n\t\t'pokemon5e | Compendium i18n prototype verification',\n\t\tJSON.stringify(report, null, 2)\n\t);\n\n\treturn report;\n})();",
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2",
+    "createdTime": 1797383865175,
+    "modifiedTime": 1797616241243,
+    "lastModifiedBy": "p5EhPP8bbgIuBKBN",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": {
+      "worldId": "development-for-pk5e-v14",
+      "uuid": "Macro.R0uHQ7wmpG8nDxge",
+      "coreVersion": "14.371",
+      "systemId": "dnd5e",
+      "systemVersion": "6.1.2"
+    }
+  }
+}

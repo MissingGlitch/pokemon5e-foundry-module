@@ -1,0 +1,30 @@
+{
+  "folder": "8HaFwt2sSwz3xmzo",
+  "name": "Ubicar _getDocuments (2): Para índices",
+  "type": "script",
+  "approver": null,
+  "img": "icons/svg/dice-target.svg",
+  "scope": "global",
+  "command": "(async () => {\n    const pack = game.packs.get('pokemon5e.i18n-test-actors');\n    if (!pack) throw new Error('No se encontró el pack de prueba.');\n\n    const backend = CONFIG.DatabaseBackend;\n    if (typeof backend?.get !== 'function') {\n        throw new Error('CONFIG.DatabaseBackend.get no está disponible.');\n    }\n\n    const operation = {\n        action: 'get',\n        documentName: pack.documentName,\n        pack: pack.collection,\n        query: {},\n        index: true,\n        indexFields: ['name']\n    };\n\n    console.log('[index probe] Solicitando índice al backend:', operation);\n\n    try {\n        const rows = await backend.get(pack.documentClass, operation, game.user);\n        console.log('[index probe] Resultado:', {\n            isArray: Array.isArray(rows),\n            count: rows?.length,\n            samples: rows?.slice?.(0, 5).map((row) => ({\n                kind: row?.constructor?.name,\n                keys: row && typeof row === 'object' ? Object.keys(row) : [],\n                id: row?._id ?? row?.id,\n                name: row?.name,\n                hasSystem: row?.system !== undefined\n            }))\n        });\n    } catch (error) {\n        console.error('[index probe] Falló la lectura:', error);\n    }\n})();",
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2",
+    "createdTime": 1797206081574,
+    "modifiedTime": 1797206106188,
+    "lastModifiedBy": "p5EhPP8bbgIuBKBN",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": {
+      "worldId": "development-for-pk5e-v14",
+      "uuid": "Macro.5cAIUB9MZIrwubrN",
+      "coreVersion": "14.371",
+      "systemId": "dnd5e",
+      "systemVersion": "6.1.2"
+    }
+  }
+}

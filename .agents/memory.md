@@ -7,8 +7,8 @@
 - Incremental internal restructuring is ongoing; the current stage is deciding the module's internal structure before reorganizing folders, files, scripts, and related workflows.
 - The module targets Foundry v14. It previously worked with v13, so v13 upgrade behavior may need testing, but v13 is not a supported target.
 - A clear workflow for unit, DOM, browser, and end-to-end tests, including failure handling, is still needed.
-- The compendium i18n prototype is complete at 15/15 OpenSpec tasks. Results 1–11 trace the path from Babele-style `_getDocuments` translation to Route 1 post-startup repair and Route A pre-seeding `game.data.packs[].index` before `setupGame`. Route A passed clean-load (3.7) and `en`→`es` reload (3.8) verification on 14.371 at five-Actor scale with no errors, no stale values, and persisted pack SST hash unchanged; task 3.9 has 42/42 unit tests and focused lint/format clean.
-- Detailed i18n decisions/status: [i18n-for-compendiums.memory.md](./memories/i18n-for-compendiums.memory.md); `_getDocuments` technical evidence: [getdocuments-compendium-i18n.memory.md](./memories/getdocuments-compendium-i18n.memory.md). Latest runtime summary: [result-11.md](./memories/i18n-tests-results/result-11.md); automated validation: [validation-3.9.md](./memories/i18n-tests-results/validation-3.9.md).
+- The compendium i18n prototype is complete (15/15 OpenSpec tasks) and archived without spec sync; the formal implementation has not started. Results 1–11 trace the path from Babele-style `_getDocuments` translation to Route 1 post-startup repair and Route A pre-seeding `game.data.packs[].index` before `setupGame`. Route A passed clean-load (3.7) and `en`→`es` reload (3.8) verification on 14.371 at five-Actor scale with no errors, no stale values, and persisted pack SST hash unchanged; task 3.9 has 42/42 unit tests and focused lint/format clean.
+- Live i18n memory: [CURRENT.memory.md](./memories/compendium-i18n/CURRENT.memory.md). Frozen prototype evidence (results, originals, `_getDocuments` evidence, macro history): [compendium-i18n/prototype/](./memories/compendium-i18n/prototype/). Latest runtime summary: [result-11.md](./memories/compendium-i18n/prototype/tests-history/result-11.md); automated validation: [validation-3.9.md](./memories/compendium-i18n/prototype/tests-history/validation-3.9.md).
 
 ## Important Decisions
 
@@ -33,4 +33,4 @@
 - Continue the planned learning about AI-assisted development and related development practices.
 - Continue i18n work beyond the prototype (import metadata, semantic catalog, legacy pack migration) separately when planned; see the detailed i18n memories.
 
-Last updated: 2026-12-18
+Last updated: 2026-12-20

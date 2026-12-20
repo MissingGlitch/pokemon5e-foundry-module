@@ -1,0 +1,30 @@
+{
+  "folder": "Hga4cMLWQk7ZlWch",
+  "name": "verify v1",
+  "type": "script",
+  "approver": null,
+  "img": "icons/svg/dice-target.svg",
+  "scope": "global",
+  "command": "// Captures read-only Foundry runtime observations after the Route A startup probe.\n\n(async () => {\n\tconst pack = game.packs.get('pokemon5e.i18n-test-actors');\n\tif (!pack) throw new Error('The i18n test Actor pack is not available.');\n\n\tconst snapshotCollection = (collection) =>\n\t\tcollection.contents\n\t\t\t.map((entry) => {\n\t\t\t\tconst data =\n\t\t\t\t\ttypeof entry.toObject === 'function'\n\t\t\t\t\t\t? entry.toObject()\n\t\t\t\t\t\t: entry;\n\t\t\t\treturn {\n\t\t\t\t\tid: data._id,\n\t\t\t\t\tname: data.name,\n\t\t\t\t\tpublicBiography: data.system?.details?.biography?.public,\n\t\t\t\t\tsemanticId: data.flags?.pokemon5e?.i18n?.semanticId,\n\t\t\t\t\tstats: data._stats,\n\t\t\t\t\tuuid: data.uuid ?? entry.uuid ?? null\n\t\t\t\t};\n\t\t\t})\n\t\t\t.sort((left, right) =>\n\t\t\t\tString(left.id).localeCompare(String(right.id))\n\t\t\t);\n\tconst snapshotPackApps = () =>\n\t\t(pack.apps ?? []).map((app) => ({\n\t\t\tapplication: app.constructor?.name ?? null,\n\t\t\tid: app.id ?? null,\n\t\t\trendered: app.rendered ?? null,\n\t\t\ttext:\n\t\t\t\ttypeof app.element?.textContent === 'string'\n\t\t\t\t\t? app.element.textContent\n\t\t\t\t\t\t\t.replace(/\\s+/g, ' ')\n\t\t\t\t\t\t\t.trim()\n\t\t\t\t\t\t\t.slice(0, 1200)\n\t\t\t\t\t: null\n\t\t}));\n\tconst snapshotDocumentIndexMatches = (query) => {\n\t\tconst matches = game.documentIndex.lookup(query, {\n\t\t\tdocumentTypes: [pack.documentName],\n\t\t\tlimit: 10\n\t\t});\n\t\treturn Object.entries(matches).flatMap(([documentName, entries]) =>\n\t\t\tentries.map((match) => ({\n\t\t\t\tdocumentName,\n\t\t\t\tuuid: match.uuid,\n\t\t\t\tpack: match.pack ?? null,\n\t\t\t\tid: match.entry?._id ?? match.entry?.id ?? null,\n\t\t\t\tname: match.entry?.name ?? null\n\t\t\t}))\n\t\t);\n\t};\n\tconst documentIndexQueries = {\n\t\tvolt: 'Volt',\n\t\tvoltwhisk: 'Voltwhisk',\n\t\tactor: 'Actor',\n\t\tid: '01',\n\t\tkeyPrefix: 'POKEMON5E'\n\t};\n\tconst snapshotDocumentIndex = () =>\n\t\tObject.fromEntries(\n\t\t\tObject.entries(documentIndexQueries).map(([label, query]) => [\n\t\t\t\tlabel,\n\t\t\t\tsnapshotDocumentIndexMatches(query)\n\t\t\t])\n\t\t);\n\n\tawait game.documentIndex?.ready;\n\n\tconst bootstrapPackEntry = (game.data?.packs ?? []).find(\n\t\t(entry) =>\n\t\t\tentry?.id === 'pokemon5e.i18n-test-actors' ||\n\t\t\tentry?.name === 'i18n-test-actors' ||\n\t\t\tentry?.name === 'pokemon5e.i18n-test-actors'\n\t);\n\n\tconst report = {\n\t\tsettings: {\n\t\t\tdataLanguage: game.settings.get('pokemon5e', 'dataLanguage'),\n\t\t\tcompendiumKeys: game.settings.get('pokemon5e', 'compendiumKeys'),\n\t\t\tdebugMode: game.settings.get('pokemon5e', 'debugMode')\n\t\t},\n\t\tinterfaceLanguage: game.i18n.lang,\n\t\tpack: {\n\t\t\tcollection: pack.collection,\n\t\t\tdocumentName: pack.documentName,\n\t\t\tindexed: pack.indexed,\n\t\t\ttitle: pack.title,\n\t\t\tindexFields: [...pack.indexFields],\n\t\t\tindex: snapshotCollection(pack.index),\n\t\t\tcacheCount: pack.contents.length,\n\t\t\tcache: snapshotCollection(pack),\n\t\t\tmetadata: pack.metadata\n\t\t},\n\t\tpackApps: snapshotPackApps(),\n\t\tdocumentIndex: snapshotDocumentIndex(),\n\t\tworldActors: {\n\t\t\tcount: game.actors?.size ?? null,\n\t\t\tids: (game.actors?.contents ?? []).map((actor) => actor.id)\n\t\t},\n\t\tbootstrap: {\n\t\t\ttestPackEntryPresent: Boolean(bootstrapPackEntry),\n\t\t\ttestPackIndexConsumedByConstructor:\n\t\t\t\tBoolean(bootstrapPackEntry) &&\n\t\t\t\t!Object.prototype.hasOwnProperty.call(\n\t\t\t\t\tbootstrapPackEntry,\n\t\t\t\t\t'index'\n\t\t\t\t)\n\t\t}\n\t};\n\n\tconsole.info(\n\t\t'pokemon5e | Route A startup observations',\n\t\tJSON.stringify(report, null, 2)\n\t);\n\n\treturn report;\n})();",
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "dnd5e",
+    "systemVersion": "6.1.2",
+    "createdTime": 1797616487379,
+    "modifiedTime": 1797616504619,
+    "lastModifiedBy": "p5EhPP8bbgIuBKBN",
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": {
+      "worldId": "development-for-pk5e-v14",
+      "uuid": "Macro.W11oQ6r59B7x1KN4",
+      "coreVersion": "14.371",
+      "systemId": "dnd5e",
+      "systemVersion": "6.1.2"
+    }
+  }
+}
