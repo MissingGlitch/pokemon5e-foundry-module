@@ -53,6 +53,8 @@
 		"test:e2e:view-report": "playwright show-report test-reports/playwright/reports/",
 		"check:package": "node tools/check-package.mjs",
 		"check:manifest": "node tools/check-manifest.mjs",
+		"check:openspec-version": "node .agents/scripts/check-openspec-version.mjs",
+		"check:openspec-version:force": "node .agents/scripts/check-openspec-version.mjs --force",
 		"build:packs": "node tools/build-packs.mjs",
 		"build": "pnpm run build:packs && pnpm run check:manifest",
 		"ci": "pnpm run format && pnpm run lint && pnpm run test:unit && pnpm run build"
