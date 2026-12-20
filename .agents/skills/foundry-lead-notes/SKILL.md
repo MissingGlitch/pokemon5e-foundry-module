@@ -14,13 +14,11 @@ description: >-
 
 ## Role in this project
 
-- This skill (`foundry-lead-notes`) is a third-party summary. Treat every statement, and everything in its `references/`, as an **unverified lead**, not evidence.
-- This is a third-party summary. Treat every statement, and everything in `references/`, as an **unverified lead**, not evidence.
-- Use it to orient yourself: learn the likely concepts, names and pitfalls so you can search exactly and avoid pointless exploration.
-- Before stating or implementing anything from here, confirm it in versioned `/api/v14/` documentation and in the local `Foundry v14 reference` (`client/` first, `common/` for shared models), or run the research skill. If a source conflicts with this file, report it and stop the affected work.
+- This skill and everything in its `references/` is a third-party, **unverified lead**, not evidence. Use it only to orient yourself: learn the likely concepts, names and pitfalls so you can search exactly and avoid pointless exploration.
+- Before stating or implementing anything from here, confirm it in the versioned `/api/v14/` documentation and the local `Foundry v14 reference` (`client/` first, `common/` for shared models), or run the research skill. If a source conflicts with this file, report it and stop the affected work.
 - Precedence: AGENTS.md > [research skill](../research/SKILL.md) > `foundry-lead-notes`. Project structure, style and conventions win over anything suggested here.
-- If `boilerplate/` or `templates/` exist in this folder, they are examples only: never copy them wholesale or adopt their tooling.
-- Version numbers, dates and release-specific claims are deliberately omitted. Use `.agents/scripts/check-latest-versions.mjs`.
+- `boilerplate/` or `templates/` in this folder, if present, are examples only: never copy them wholesale or adopt their tooling.
+- Version numbers, dates and release-specific claims are deliberately omitted. Use `pnpm run check:foundry-versions`.
 - Not covered: dnd5e internals. Investigate those separately (DeepWiki skill for the public dnd5e repo).
 
 ## Lifecycle (verify)
@@ -36,7 +34,7 @@ description: >-
 ## Module manifest and sub-types (verify)
 
 - The manifest `id` must match the folder name under `Data/modules/`.
-- Sub-types are declared under `documentTypes` without prefix; Foundry reportedly prefixes them with the module id (`hero` becomes `my-module.hero`). Data models and sheets must register with the prefixed name. Related: `references/module-subtypes.md`.
+- Sub-types are declared under `documentTypes` without prefix; Foundry reportedly prefixes them with the module id (`hero` becomes `my-module.hero`), so data models and sheets must register with the prefixed name. Related: `references/module-subtypes.md`.
 - CSS is loaded through the manifest with `"layer": "modules"`. Related: `references/module-styling.md`.
 - A missing `module.json`, stylesheet or lang file reportedly fails silently.
 
@@ -64,9 +62,8 @@ Pattern: a player sends a query, the active GM client validates and performs the
 - The handler runs with GM rights, so it must check the asking user. In v14 the query handler reportedly receives the asking `User` as second argument; this is **not confirmed as unforgeable in public docs**. Verify in `client/` before trusting it.
 - Check with `canUserModify`, `testUserPermission` or a verifiable game rule; bound numbers and allow-list the fields written.
 - `game.users.activeGM` picks one GM. Document hooks see the GM as author, not the player.
-- Raw sockets need `"socket": true` in the manifest and the event name `module.<id>`; queries reportedly need neither.
 
-Related: `references/sockets-rolls-packs.md`, `references/permissions-and-ownership.md`.
+Related: `references/sockets-rolls-packs.md`, `references/permissions-and-ownership.md`. Raw sockets need `"socket": true` in the manifest and the event name `module.<id>`; queries reportedly need neither.
 
 ## Dice and chat (verify)
 

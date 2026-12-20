@@ -4,7 +4,7 @@
 
 - This is a fan-made Foundry Virtual Tabletop module for pokémon5e, based on dnd5e; legacy and new code may coexist during the rework.
 - Target Foundry version: v14. The logical `Foundry v14 reference` workspace points to the local installation; see `.vscode/development-for-v14.code-workspace`.
-- That reference is strictly read-only: never modify, format, refactor, or place module code there. For current Foundry/dnd5e versions, run `.agents/scripts/check-latest-versions.mjs`.
+- That reference is strictly read-only: never modify, format, refactor, or place module code there. For current Foundry/dnd5e versions, run `pnpm run check:foundry-versions`.
 
 ## Compendium Pack Integrity
 

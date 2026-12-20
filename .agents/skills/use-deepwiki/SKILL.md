@@ -5,22 +5,17 @@ description: Repository research. Use when investigating implementation, usage, 
 
 # Use DeepWiki
 
-DeepWiki is an AI-assisted research MCP for public, indexed GitHub repositories.
-
-## When to Use
-
-Use DeepWiki when the target is a public GitHub repository, the relevant source is expected to be available, and the question concerns implementation, usages, structure, dependencies, or version history.
+DeepWiki is an AI-assisted research MCP for public, indexed GitHub repositories. Use it when the target is a public GitHub repository with relevant source/docs and the question concerns implementation, usages, structure, dependencies, or version history.
 
 Before querying:
 
-1. Confirm the repository is public and identify it as `owner/repo`.
-2. Confirm it contains the relevant source or documentation.
-3. Identify the target branch, tag, release, or version.
-4. For `foundryvtt/dnd5e`, run `.agents/scripts/check-latest-versions.mjs` first and explicitly request its reported latest official stable dnd5e version; do not let the repository or DeepWiki choose the version.
-5. Do not include proprietary code, credentials, personal data, or other sensitive information.
-6. Use the DeepWiki repository-question tool and prepend the required prompt below to every query, followed by the task-specific question and context.
+1. Confirm the repository is public and identify it as `owner/repo`, and that it contains the relevant source or documentation.
+2. Identify the target branch, tag, release, or version.
+3. For `foundryvtt/dnd5e`, run `pnpm run check:foundry-versions` first and explicitly request its reported latest official stable dnd5e version; do not let the repository or DeepWiki choose the version.
+4. Never include proprietary code, credentials, personal data, or other sensitive information.
+5. Use the DeepWiki repository-question tool, prepending the required prompt below to every query, followed by the task-specific question and context.
 
-Do not use DeepWiki for private, unavailable, non-indexed, non-GitHub, or irrelevant repositories. Do not use `foundryvtt/foundryvtt` for Foundry research because it lacks the complete source needed for reliable investigation. For Foundry, use Context7, direct fetch, and the read-only local `Foundry v14 reference`. For other public GitHub repositories with relevant source, especially `foundryvtt/dnd5e`, prefer DeepWiki to conserve Context7 usage; use Context7 when official documentation or missing information is needed.
+Do not use DeepWiki for private, unavailable, non-indexed, non-GitHub, or irrelevant repositories. Never use `foundryvtt/foundryvtt` for Foundry research (it lacks the complete source): use Context7, direct fetch, and the read-only local `Foundry v14 reference`. For other public GitHub repositories, especially `foundryvtt/dnd5e`, prefer DeepWiki to conserve Context7 usage; use Context7 when official documentation or missing information is needed.
 
 ## Required Query Prefix
 
@@ -41,7 +36,6 @@ For each major uncertainty, suggest concrete follow-up checks, such as inspectin
 ## Evaluate and Report
 
 - Treat paths, symbols, fragments, version identifiers, commits, and history in the response as leads to verify, not proof DeepWiki performed every requested operation.
-- Classify conclusions as directly verified, strongly inferred, or unresolved.
-- Answers based only on snapshots, indexes, release notes, generated documentation, or general knowledge are incomplete. Do not infer non-existence from an incomplete search.
-- If source locations or version context are missing, mark implementation claims unverified or inferred.
+- Classify conclusions as directly verified, strongly inferred, or unresolved; mark claims unverified/inferred when source locations or version context are missing.
+- Snapshot/index/general-knowledge-only answers are incomplete; never infer non-existence from an incomplete search.
 - Report evidence, limitations, confidence percentages, and concrete follow-up checks.
