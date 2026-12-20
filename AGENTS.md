@@ -39,6 +39,16 @@
 
 - It is strictly prohibited to search, read, review, modify, create, or write anything outside the current workspace. All required information and resources are within this workspace; do not access external folders.
 
+## Decision Authority
+
+- Whenever reasoning or decision-making involves any doubt about the guidelines or rules to follow — including a contradiction between an instruction and a norm, or a gray area that does not make the path to take explicit — stop the affected work and ask the human for guidance before proceeding. Never resolve such ambiguity silently on your own.
+- When asking, describe the problem and why you are unsure, provide the relevant context, and optionally state the decision you tentatively recommend and why. That recommendation is only input to help the human decide; it is not a decision.
+- Always wait for the human's confirmation. The human has the final word.
+
+## Terminal Commands
+
+- The user runs MSYS2 with Zsh (with Oh My Zsh and Powerlevel10k). Always tailor any terminal command or instruction given to the user to that environment: use MSYS2/Zsh-compatible (POSIX-style) syntax and paths, and avoid PowerShell- or `cmd.exe`-specific syntax unless a documented project rule explicitly requires it.
+
 ## Agent Skills
 
 - Whenever any `.md` file inside `.agents/` is modified, apply the [Summify skill](.agents/skills/summify/SKILL.md) to analyze the complete file, remove redundancy, and preserve all vital information.

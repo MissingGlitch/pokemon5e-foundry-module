@@ -9,6 +9,7 @@ schema: spec-driven
 #     Designs and tasks must cover Windows, macOS, and Linux
 #     Write all artifacts in Spanish
 context: |
+    Whenever reasoning or decision-making involves any doubt about the guidelines or rules to follow — including a contradiction between an instruction and a norm, or a gray area that does not make the path to take explicit — stop the affected work and ask the human for guidance before proceeding; never resolve such ambiguity silently on your own. Describe the problem and why you are unsure, provide the relevant context, and optionally state the decision you tentatively recommend and why. That recommendation is only input to help the human decide; always wait for the human's confirmation, as the human has the final word.
     Write every Markdown file under openspec/ entirely in English, regardless of the language used in the user's prompt or conversation.
     Do not include Spanish text in OpenSpec Markdown artifacts.
     On Windows, invoke OpenSpec through `openspec.cmd` for direct commands. The `openspec.ps1` launcher may fail because PowerShell execution policies disable scripts.
