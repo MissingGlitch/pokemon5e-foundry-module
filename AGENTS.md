@@ -35,6 +35,10 @@
 - Tests must verify observable behavior rather than private implementation details or tautological expectations.
 - Do not collect all tests or implementation into one horizontal batch. Reserve separate Foundry runtime and manual verification for behavior that cannot be exercised automatically.
 
+## OpenSpec Workflow
+
+- All OpenSpec work MUST go through the corresponding project skill (`openspec-explore`, `openspec-propose`, `openspec-apply-change`, `openspec-verify-change`, `openspec-sync-specs`, `openspec-archive-change`, `openspec-update-change`). Never edit files under `openspec/` by hand — artifact revisions must be produced by the skill workflow, not by direct edits.
+
 ## Workspace Scope
 
 - It is strictly prohibited to search, read, review, modify, create, or write anything outside the current workspace. All required information and resources are within this workspace; do not access external folders.
