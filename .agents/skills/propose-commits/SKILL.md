@@ -28,7 +28,7 @@ Omit `(<scope>)` only when the scope rules below say to omit it.
 - Always include a body explaining reason and impact, including previous versus new behavior when relevant.
 - Keep the whole title, prefix included, within 72 characters. Use imperative present tense, lowercase description after the prefix except proper nouns and acronyms, and no final period.
 - Separate title/body and body/footer with exactly one blank line. Do not put blank lines inside the body; single line breaks between sentences are fine, and body lines need not be hard-wrapped to the title limit. Keep the body itself at 500 characters or fewer (title and footer are not counted); if it would exceed that, condense it or split concerns instead of expanding it.
-- When a title or body references a skill, use its kebab-case id (the frontmatter `name`, e.g. `use-deepwiki`, `foundry-lead-notes`, `propose-commits`), never its display name.
+- When a title or body references a skill, use its kebab-case id (the frontmatter `name`, e.g. `use-deepwiki`, `foundry-lead-notes`, `propose-commits`), never its display name, and always pair it with the word `skill` so readers who do not know the ids can tell what it is: at least once in the title and at least once in the body. Later body mentions may drop the word `skill`.
 - Add a footer only when requested, supplied as a reference, or required for a breaking change. For breaking changes, put `!` before the colon (`feat(scope)!:`) and add a `BREAKING CHANGE:` footer.
 
 ## Choosing the Type
@@ -72,7 +72,7 @@ Rules:
 - `tooling` and `release` are valid only with the `build` type. `packs` may be used with other types when compendium packs are the subject.
 - `core` is for module-wide lifecycle, entry point, and shared configuration under `src/core/` and `src/main.js`.
 - `i18n` is for internationalization as the subject (UI/settings translations, compendium translation, and their tests, fixtures, and specifications), regardless of where the files live. When i18n is the purpose, `i18n` beats `packs`: i18n test compendium sources are `test(i18n)`, not `test(packs)`. Use `packs` when packs are the subject without a translation purpose.
-- A feature specification in `openspec/` takes its feature's scope (e.g. `docs(i18n)`), not `agents`; only OpenSpec harness configuration itself is agent infrastructure.
+- Capability specs synced into `openspec/specs/` and all other OpenSpec planning artifacts take scope `openspec` per the lifecycle rules below — never a feature scope. OpenSpec harness configuration such as `openspec/config.yaml` remains `chore(agents)`.
 
 ### The `agents` scope and the `chore`/`docs` boundary
 
@@ -100,6 +100,17 @@ style: normalize line endings to CRLF across untouched files
 ```
 
 Incorrect: bare `build:` (missing mandatory scope), `build(build):`, `fix(build):` for a behavior-preserving script rename, `chore(build):` for dependency/toolchain changes (use `build(tooling)`), `test(packs):` for i18n fixtures (use `test(i18n)`), `docs(agents):` for `AGENTS.md` or harness config (use `chore(agents)`).
+
+## OpenSpec Lifecycle Commits
+
+Commits that contain only OpenSpec artifacts — change planning files (`proposal`, `specs`, `design`, `tasks` under `openspec/changes/<name>/`) or synced capability specs under `openspec/specs/` — use type `docs` with scope `openspec`, because they document the spec-driven planning workflow rather than the module itself. `<name>` is always the change name (the unit of work), which may touch several capabilities; never use a capability name here. Use these title patterns:
+
+- Propose: `docs(openspec): propose <change-name> change`
+- Revise (after `openspec-update-change`): `docs(openspec): revise <change-name> <artifact>, <artifact>` — list every affected artifact separated by commas; if the title would exceed 72 characters, use `artifacts` instead.
+- Sync (after `openspec-sync-specs`): `docs(openspec): sync <change-name> specs`
+- Archive (after `openspec-archive-change`): `docs(openspec): archive <change-name> change`
+
+Commits from the apply or verify stages describe the real work and keep their normal type and scope (for example `feat(i18n): ...`); include the change name in the title or body for traceability.
 
 ## Response
 
