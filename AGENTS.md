@@ -39,6 +39,11 @@
 
 - All OpenSpec work MUST go through the corresponding project skill (`openspec-explore`, `openspec-propose`, `openspec-apply-change`, `openspec-verify-change`, `openspec-sync-specs`, `openspec-archive-change`, `openspec-update-change`). Never edit files under `openspec/` by hand — artifact revisions must be produced by the skill workflow, not by direct edits.
 
+## Development Hardware
+
+- The original module developer's machine is not especially powerful and is quite old. Prefer resource-light configurations regardless of the machine: run browser tests on Chromium only locally (the full multi-browser matrix is for CI), keep `workers: 1`, and avoid adding heavyweight dev dependencies or parallel test runs.
+- This note describes the original developer's setup preference only; it does not apply to other people who clone this repository.
+
 ## Workspace Scope
 
 - It is strictly prohibited to search, read, review, modify, create, or write anything outside the current workspace. All required information and resources are within this workspace; do not access external folders.
