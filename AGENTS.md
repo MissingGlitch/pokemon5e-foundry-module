@@ -96,5 +96,5 @@
 
 ## Git Branch Naming
 
-- While the project is in the rework stage, name branches `rework/<name>` (kebab-case, e.g. `rework/project-docs`, `rework/compendium-i18n`) so all rework fronts group under one prefix.
-- Once the rework is finished and merged into `main`, switch to type-prefixed branches matching the dominant commit type: `feat/`, `docs/`, `fix/`, `chore/`, `refactor/` (e.g. `feat/new-compendium-pack`).
+- Name branches `<type>/<name>` in kebab-case, where `<type>` matches the dominant commit type the branch produces: `feat/`, `docs/`, `fix/`, `chore/`, or `refactor/` (e.g. `docs/project-docs`, `feat/compendium-i18n`).
+- This convention applies whether the branch merges into `rework` or `main`; never use a bare stage prefix such as `rework/`.
