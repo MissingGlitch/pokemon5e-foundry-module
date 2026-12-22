@@ -96,5 +96,5 @@
 
 ## Git Branch Naming
 
-- Name branches `<type>/<name>` in kebab-case, where `<type>` matches the dominant commit type the branch produces: `feat/`, `docs/`, `fix/`, `chore/`, or `refactor/` (e.g. `docs/project-docs`, `feat/compendium-i18n`).
+- Name branches `<type>/<name>` in kebab-case, where `<type>` matches the dominant commit type the branch produces: `feat/`, `docs/`, `fix/`, `chore/`, or `refactor/` (e.g. `feat/project-docs`, `feat/compendium-i18n`).
 - This convention applies whether the branch merges into `rework` or `main`; never use a bare stage prefix such as `rework/`.
