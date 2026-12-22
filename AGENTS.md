@@ -73,6 +73,13 @@
 - Do not rely on unverified general knowledge.
 - Search exact names before alternatives; never silently substitute similar symbols. Distinguish “not found in the searched scope” from “absence not established”; incomplete release notes, snapshots, or indexes do not prove absence.
 
+## External Tools and Dependencies
+
+- Before using any external tool, dependency, runtime, binary, CLI, SDK, or service outside the project, load and follow the [Research skill](.agents/skills/research/SKILL.md) to learn how it works, its current version requirements, and how to use it efficiently.
+- When an error or failure involves an external tool, dependency, runtime, binary, or service whose behavior, versioning, or installation is documented officially, do not infer the cause or workaround from the error message, local files, or general knowledge. Consult the current official documentation for that specific tool and version first, and base the diagnosis and proposed fix on it.
+- If official documentation cannot be found or is ambiguous, state that and ask the human before acting.
+- If resolving an issue requires installing, updating, or downloading a new dependency, package, browser binary, CLI, SDK, or other external resource, report the exact official install command to the human instead of installing it yourself.
+
 ## Project Memory
 
 - Use `.agents/memory.md` as concise cross-session project memory, not as a task log or a replacement for detailed documentation.
