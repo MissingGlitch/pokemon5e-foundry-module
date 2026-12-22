@@ -93,3 +93,8 @@
 ## Commits
 
 - Never create, execute, amend, or modify commits; the user handles them. Before suggesting or drafting one, use the [Propose commits skill](.agents/skills/propose-commits/SKILL.md) and provide proposals in a plaintext code block.
+
+## Git Branch Naming
+
+- While the project is in the rework stage, name branches `rework/<name>` (kebab-case, e.g. `rework/project-docs`, `rework/compendium-i18n`) so all rework fronts group under one prefix.
+- Once the rework is finished and merged into `main`, switch to type-prefixed branches matching the dominant commit type: `feat/`, `docs/`, `fix/`, `chore/`, `refactor/` (e.g. `feat/new-compendium-pack`).
