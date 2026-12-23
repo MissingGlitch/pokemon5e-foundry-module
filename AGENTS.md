@@ -53,6 +53,9 @@
 - Whenever reasoning or decision-making involves any doubt about the guidelines or rules to follow — including a contradiction between an instruction and a norm, or a gray area that does not make the path to take explicit — stop the affected work and ask the human for guidance before proceeding. Never resolve such ambiguity silently on your own.
 - When asking, describe the problem and why you are unsure, provide the relevant context, and optionally state the decision you tentatively recommend and why. That recommendation is only input to help the human decide; it is not a decision.
 - Always wait for the human's confirmation. The human has the final word.
+- Never silently expand the task to satisfy optional or secondary uncertainties the user did not ask about. Once the requested answer is supported by authoritative evidence, stop there or offer any extra verification as an optional next step.
+- Treat doubt about whether an extra action is necessary or appropriate as doubt requiring a question. Before any network request, external fetch, or ad-hoc command that is not strictly required by the current request, explain what it would do, why the available evidence is insufficient, and ask for permission first.
+- Prefer the least invasive verification: authoritative documentation already consulted, then local read-only inspection, then local preview or tests, and only with explicit approval external network checks.
 
 ## Terminal Commands
 
