@@ -21,6 +21,30 @@ The repository SHALL provide a `docs/` directory that renders as a documentation
 - **WHEN** the site is published through GitHub Pages
 - **THEN** files starting with an underscore (such as `_sidebar.md`) are served, not ignored
 
+### Requirement: Branded Docsify navigation chrome
+
+The documentation site SHALL brand and customize the Docsify shell with its built-in options and theme classes: a GitHub repository corner, the Pokémon 5e logo from the repository README, a site title that links to the homepage, no explicit Home entry in the sidebar, chevron sidebar controls and page/group chevrons with collapsible groups, underlined sidebar group headings, and pagination labels that identify the destination audience section.
+
+#### Scenario: Sidebar chevrons and collapsible groups
+
+- **WHEN** a contributor loads the site
+- **THEN** the sidebar toggle and navigation entries use chevrons, group headings are underlined, and sidebar groups start expanded and can be expanded or collapsed
+
+#### Scenario: Sidebar title links home without a Home entry
+
+- **WHEN** the sidebar renders
+- **THEN** it has no explicit Home link, and activating the "Pokémon 5e Module" title navigates to the homepage
+
+#### Scenario: Branding and repository corner
+
+- **WHEN** any page loads
+- **THEN** the site displays the Pokémon 5e logo from the README image URL and a GitHub corner linking to the `MissingGlitch/pokemon5e-foundry-module` repository
+
+#### Scenario: Audience-identifying pagination
+
+- **WHEN** pagination renders previous or next links
+- **THEN** each label identifies whether the linked page belongs to `for-users/` or `for-developers/`, including when navigation crosses between sections
+
 ### Requirement: Automated preview verification
 
 The documentation site SHALL be verifiable through automated browser checks that confirm every Docsify feature the site configures actually works, using the project's existing test tooling.
@@ -28,7 +52,7 @@ The documentation site SHALL be verifiable through automated browser checks that
 #### Scenario: Feature-by-feature browser checks
 
 - **WHEN** the automated documentation check runs against a locally served `docs/` site
-- **THEN** it confirms that pages render their Markdown content and that every configured Docsify feature (sidebar, navbar, table of contents, search, or any other enabled option) behaves as documented
+- **THEN** it confirms that pages render their Markdown content and that every configured Docsify feature (sidebar controls and collapsible groups, GitHub corner, logo, title home link, table of contents, search, pagination category labels, or any other enabled option) behaves as documented
 - **AND** each check corresponds to a behavior verified against the current official Docsify documentation
 
 #### Scenario: Dependency installation boundary

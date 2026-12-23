@@ -6,7 +6,7 @@ The module needs a public, versioned documentation site so that future contribut
 
 ## What Changes
 
-- Add a `docs/` directory powered by Docsify: `index.html`, `.nojekyll`, `_navbar.md`, `_sidebar.md`, and `index.md`.
+- Add a `docs/` directory powered by Docsify: `index.html`, `.nojekyll`, `_sidebar.md`, and `index.md`, with the dark theme, GitHub repository corner, Pokémon 5e logo, collapsible chevron sidebar controls, underlined sidebar group headings, and audience-aware pagination labels.
 - Organize all content in English under two audience sections: `for-users/` (non-technical, player-facing) and `for-developers/` (technical, contributor-facing), each with its own `index.md`.
 - Define topic pairing by shared slug across sections, with mandatory reciprocal cross-links when both audience versions exist.
 - Add two project skills under `.agents/skills/`:
