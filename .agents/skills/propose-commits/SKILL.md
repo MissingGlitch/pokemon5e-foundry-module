@@ -106,9 +106,18 @@ Incorrect: bare `build:` (missing mandatory scope), `build(build):`, `fix(build)
 Commits that contain only OpenSpec artifacts — change planning files (`proposal`, `specs`, `design`, `tasks` under `openspec/changes/<name>/`) or synced capability specs under `openspec/specs/` — use type `docs` with scope `openspec`, because they document the spec-driven planning workflow rather than the module itself. `<name>` is always the change name (the unit of work), which may touch several capabilities; never use a capability name here. Use these title patterns:
 
 - Propose: `docs(openspec): propose <change-name> change`
-- Revise (after `openspec-update-change`): `docs(openspec): revise <change-name> <artifact>, <artifact>` — list every affected artifact separated by commas; if the title would exceed 72 characters, use `artifacts` instead.
+- Update (after `openspec-update-change`): `docs(openspec): update <change-name> <artifact>, <artifact>` — list every affected artifact separated by commas; if the title would exceed 72 characters, use `artifacts` instead.
 - Sync (after `openspec-sync-specs`): `docs(openspec): sync <change-name> specs`
 - Archive (after `openspec-archive-change`): `docs(openspec): archive <change-name> change`
+- Task progress (during apply, for `tasks.md` checkbox updates only): `docs(openspec): record <change-name> task progress`
+
+### Task progress commits
+
+Apply-stage commits that contain only checkbox changes in `openspec/changes/<name>/tasks.md` use the task progress pattern above. Rules:
+
+- Scope is strictly `tasks.md`. If the apply touched any other file under `openspec/`, that is a separate commit classified by its own responsibility (for example `update` for a plan correction). One change per commit.
+- When the apply uncovers a needed plan correction: commit the work and task progress up to that point, then the `update` commit, then continue applying.
+- Never write this body by hand: run `pnpm run task-progress -- <change-name>` (`.agents/scripts/task-progress.mjs`) and paste its output verbatim. The script diffs `tasks.md` against HEAD, applies the fixed line order (`Marked tasks`, `Unmarked tasks`, `Completed tasks`, `Remaining tasks`, `Overall: <n> of <total> tasks done`) and the set-equality omission rules, and exits non-zero when no tasks changed.
 
 Commits from the apply or verify stages describe the real work and keep their normal type and scope (for example `feat(i18n): ...`); include the change name in the title or body for traceability.
 
