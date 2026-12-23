@@ -52,6 +52,7 @@
 		"test:e2e:headed": "playwright test --headed --config .devconfig/playwright.config.js",
 		"test:e2e:view-report": "playwright show-report test-reports/playwright/reports/",
 		"check:package": "node tools/check-package.mjs",
+		"docs:serve": "node tools/serve-docs.mjs",
 		"check:manifest": "node tools/check-manifest.mjs",
 		"check:foundry-versions": "node .agents/scripts/check-latest-versions.mjs",
 		"check:openspec-version": "node .agents/scripts/check-openspec-version.mjs",
