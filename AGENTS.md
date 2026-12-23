@@ -17,10 +17,10 @@
 
 - Organize `src/` with a feature-first / screaming architecture. The top-level structure must reveal module capabilities, not only generic implementation types.
 - Use this intended structure:
-  - `src/main.js` is the Foundry entry point.
-  - `src/core/` contains module-wide lifecycle, configuration, and infrastructure shared by multiple features.
-  - `src/features/<feature-name>/` owns the implementation of one user-facing or domain feature.
-  - `src/shared/` contains only reusable, feature-neutral code proven useful across multiple features.
+    - `src/main.js` is the Foundry entry point.
+    - `src/core/` contains module-wide lifecycle, configuration, and infrastructure shared by multiple features.
+    - `src/features/<feature-name>/` owns the implementation of one user-facing or domain feature.
+    - `src/shared/` contains only reusable, feature-neutral code proven useful across multiple features.
 - A feature should own its hooks, services, data transformations, UI, models, and tests when those pieces belong to that feature. Do not split feature behavior across generic folders merely by implementation type.
 - Add shared code only when at least two features need the same abstraction. Avoid speculative helpers and generic `utils/`, `services/`, or `components/` folders that hide feature ownership.
 - Preserve existing legacy code during incremental work. Add new features under `src/features/`; migrate or relocate legacy code only as part of an explicit restructuring decision. Do not mix broad legacy moves with an unrelated feature implementation.
@@ -78,6 +78,7 @@
 
 - Before using any external tool, dependency, runtime, binary, CLI, SDK, or service outside the project, load and follow the [Research skill](.agents/skills/research/SKILL.md) to learn how it works, its current version requirements, and how to use it efficiently.
 - When an error or failure involves an external tool, dependency, runtime, binary, or service whose behavior, versioning, or installation is documented officially, do not infer the cause or workaround from the error message, local files, or general knowledge. Consult the current official documentation for that specific tool and version first, and base the diagnosis and proposed fix on it.
+- Never inspect, read, search, edit, or modify files inside `node_modules` directly, including through file tools or terminal commands. To understand a dependency, consult its official documentation and the declared version in `package.json`, the lockfile, or metadata commands such as `pnpm list`. Project tools may use `node_modules` internally when running normally.
 - If official documentation cannot be found or is ambiguous, state that and ask the human before acting.
 - If resolving an issue requires installing, updating, or downloading a new dependency, package, browser binary, CLI, SDK, or other external resource, report the exact official install command to the human instead of installing it yourself.
 
