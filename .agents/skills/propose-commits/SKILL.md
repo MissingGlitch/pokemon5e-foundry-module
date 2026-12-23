@@ -63,13 +63,14 @@ If a change affects two `build` scopes independently, split it into distinct pro
 
 Scope identifies the affected subsystem — the subject of the change, never its author or tooling of convenience. Use only this closed list, lowercase, without spaces:
 
-`actor`, `item`, `capture`, `combat`, `moves`, `types`, `packs`, `ui`, `sheets`, `settings`, `dnd5e`, `core`, `i18n`, `agents`, `tooling`, `release`
+`actor`, `item`, `capture`, `combat`, `moves`, `types`, `packs`, `ui`, `sheets`, `settings`, `dnd5e`, `core`, `i18n`, `agents`, `webdocs`, `tooling`, `release`
 
 Rules:
 
 - Omit the scope for project-wide changes (mass renames, line-ending normalization) or when no listed subsystem clearly dominates. Do not invent a scope for a one-off change; if none fits and the area is not project-wide, ask instead of inventing one.
 - Never use generic scopes such as `misc`, `others`, or `changes`, and never use `build`, `docs`, or `ci` as scopes (they are types). (`types` is a domain scope for Pokémon types, unrelated to commit types.)
 - `tooling` and `release` are valid only with the `build` type. `packs` may be used with other types when compendium packs are the subject.
+- `webdocs` is for the Docsify documentation site under `docs/` and its dedicated tooling and tests — project-level documentation infrastructure, not a module subsystem. Documentation *content* about a domain keeps that domain's scope (e.g. `docs(i18n)`).
 - `core` is for module-wide lifecycle, entry point, and shared configuration under `src/core/` and `src/main.js`.
 - `i18n` is for internationalization as the subject (UI/settings translations, compendium translation, and their tests, fixtures, and specifications), regardless of where the files live. When i18n is the purpose, `i18n` beats `packs`: i18n test compendium sources are `test(i18n)`, not `test(packs)`. Use `packs` when packs are the subject without a translation purpose.
 - Capability specs synced into `openspec/specs/` and all other OpenSpec planning artifacts take scope `openspec` per the lifecycle rules below — never a feature scope. OpenSpec harness configuration such as `openspec/config.yaml` remains `chore(agents)`.
