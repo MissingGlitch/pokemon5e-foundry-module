@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="240" viewBox="0 0 720 240" role="img" aria-labelledby="title desc">
+  <title id="title">Documentation sections</title>
+  <desc id="desc">The documentation is split into a For Users section for players and game masters and a For Developers section for contributors.</desc>
+  <rect width="720" height="240" rx="16" fill="#1b1f27"/>
+  <rect x="40" y="72" width="280" height="96" rx="12" fill="#2b3240" stroke="#ffcc01" stroke-width="3"/>
+  <text x="180" y="114" text-anchor="middle" font-family="sans-serif" font-size="26" font-weight="700" fill="#ffcc01">For Users</text>
+  <text x="180" y="144" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#e6e6e6">Players and game masters</text>
+  <rect x="400" y="72" width="280" height="96" rx="12" fill="#2b3240" stroke="#6ea8fe" stroke-width="3"/>
+  <text x="540" y="114" text-anchor="middle" font-family="sans-serif" font-size="26" font-weight="700" fill="#6ea8fe">For Developers</text>
+  <text x="540" y="144" text-anchor="middle" font-family="sans-serif" font-size="16" fill="#e6e6e6">Contributors</text>
+</svg>
