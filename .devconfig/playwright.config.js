@@ -4,6 +4,7 @@
 // - Playwright Test runs full end-to-end tests against a running application.
 
 import { defineConfig, devices } from '@playwright/test';
+import process from 'node:process';
 
 // todo: Y saber qué rayos es eso de lo de CI (¿github actions?)
 // y si debemos dejarlo para luego o preocuparnos por ello ahora mismo.
@@ -29,6 +30,15 @@ export default defineConfig({
 			}
 		]
 	],
+
+	// Automatically serve the Docsify site in docs/ for documentation e2e tests.
+	webServer: {
+		command: 'node tools/serve-docs.mjs --port 4173',
+		cwd: '..',
+		url: 'http://127.0.0.1:4173',
+		reuseExistingServer: !process.env.CI,
+		timeout: 30000
+	},
 
 	// Global settings applied to every test.
 	use: {
