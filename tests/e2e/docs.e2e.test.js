@@ -1,11 +1,23 @@
 // End-to-end checks for the Docsify documentation site under docs/.
 // Each test verifies one behavior documented by the official Docsify v5 docs.
-/* global navigator */
+/* global getComputedStyle, navigator */
 
 import { expect, test } from '@playwright/test';
 
 /** Base URL where the Playwright webServer exposes the docs/ directory. */
 const docsBaseURL = 'http://127.0.0.1:4173';
+
+/**
+ * Reads the generated `::before` content from a pagination link.
+ *
+ * @param {import('@playwright/test').Locator} link - Pagination link to inspect.
+ * @returns {Promise<string>} Computed pseudo-element content value.
+ */
+async function paginationPrefix(link) {
+	return link.evaluate(
+		(element) => getComputedStyle(element, '::before').content
+	);
+}
 
 test.use({
 	baseURL: docsBaseURL,
@@ -31,7 +43,7 @@ test.describe('Docsify documentation site', () => {
 		await expect(page.locator('.markdown-section')).not.toContainText(
 			'## Documentation sections'
 		);
-		await expect(page).toHaveTitle('Home - Pokémon 5e Module');
+		await expect(page).toHaveTitle('Pokémon 5e Module');
 	});
 
 	test('loads the sidebar with audience sections and working links', async ({
@@ -46,7 +58,6 @@ test.describe('Docsify documentation site', () => {
 			'For Developers'
 		]);
 		await expect(sidebar.locator('a.page-link')).toHaveText([
-			'Home',
 			'Overview',
 			'Compendium i18n prototype',
 			'Overview',
@@ -90,30 +101,119 @@ test.describe('Docsify documentation site', () => {
 		expect(noJekyllResponse.ok()).toBe(true);
 	});
 
-	test('builds a table of contents from headings via subMaxLevel', async ({
+	test('applies chevron sidebar controls, underlined groups, and collapsible groups', async ({
 		page
 	}) => {
 		await page.goto('/');
-
-		const tocLink = page.locator(
-			'.sidebar-nav .app-sub-sidebar a.section-link'
+		await expect(page.locator('.markdown-section h1')).toHaveText(
+			'Pokémon 5e Module Documentation'
 		);
-		await expect(tocLink).toHaveText(['Documentation sections']);
-		await expect(tocLink).toHaveAttribute(
+
+		const body = page.locator('body');
+		await expect(body).toHaveClass(/sidebar-toggle-chevron/);
+		await expect(body).toHaveClass(/sidebar-chevron-left/);
+		await expect(body).toHaveClass(/sidebar-group-underline/);
+
+		const toggleSpanBorders = await page
+			.locator('.sidebar-toggle-button span')
+			.evaluateAll((spans) =>
+				spans.map((span) => getComputedStyle(span).borderTopWidth)
+			);
+		expect(
+			toggleSpanBorders.filter((width) => width === '3px')
+		).toHaveLength(2);
+
+		const pageLinkChevron = await page
+			.locator('.sidebar-nav a.page-link')
+			.first()
+			.evaluate((element) => getComputedStyle(element).backgroundImage);
+		expect(pageLinkChevron).toContain('linear-gradient');
+
+		const usersGroup = page
+			.locator('.sidebar-nav .group-title')
+			.filter({ hasText: 'For Users' });
+		const groupChrome = await usersGroup.evaluate((element) => {
+			const style = getComputedStyle(element);
+			return {
+				backgroundImage: style.backgroundImage,
+				borderBottomWidth: style.borderBottomWidth
+			};
+		});
+		expect(groupChrome.backgroundImage).toContain('linear-gradient');
+		expect(groupChrome.borderBottomWidth).not.toBe('0px');
+
+		const usersTopic = page.locator(
+			'.sidebar-nav a[href="#/for-users/compendium-i18n-prototype"]'
+		);
+		await expect(usersTopic).toBeVisible();
+
+		await usersGroup.click();
+		await expect(usersTopic).toBeHidden();
+
+		await usersGroup.click();
+		await expect(usersTopic).toBeVisible();
+	});
+
+	test('shows logo and GitHub corner while the sidebar title links home without a Home entry', async ({
+		page
+	}) => {
+		await page.goto('/');
+		await expect(page.locator('.markdown-section h1')).toHaveText(
+			'Pokémon 5e Module Documentation'
+		);
+
+		const logo = page.locator(
+			'.sidebar img[src="https://github.com/user-attachments/assets/a0396fd5-6e85-4083-82c9-a127b16dfbba"]'
+		);
+		await expect(logo).toBeVisible();
+
+		const corner = page.locator('a.github-corner');
+		await expect(corner).toBeVisible();
+		await expect(corner).toHaveAttribute(
 			'href',
-			'#/?id=documentation-sections'
+			/^https:\/\/github\.com\/MissingGlitch\/pokemon5e-foundry-module\/?$/
 		);
 
-		await tocLink.click();
-		await expect(page).toHaveURL(/id=documentation-sections$/);
+		const sidebar = page.locator('.sidebar-nav');
+		await expect(
+			sidebar.locator('a.page-link', { hasText: /^Home$/ })
+		).toHaveCount(0);
 
 		await page.goto('/#/for-developers/index');
 		await expect(page.locator('.markdown-section h1')).toHaveText(
 			'For Developers'
 		);
-		await expect(
-			page.locator('.sidebar-nav .app-sub-sidebar a.section-link')
-		).toHaveText(['Previewing the documentation', 'Topics']);
+		await page
+			.getByRole('link', { name: 'Pokémon 5e Module', exact: true })
+			.click();
+		await expect(page.locator('.markdown-section h1')).toHaveText(
+			'Pokémon 5e Module Documentation'
+		);
+		await expect(page).toHaveURL(`${docsBaseURL}/#/`);
+	});
+
+	test('builds a table of contents from headings via subMaxLevel', async ({
+		page
+	}) => {
+		await page.goto('/#/for-developers/index');
+		await expect(page.locator('.markdown-section h1')).toHaveText(
+			'For Developers'
+		);
+
+		const tocLinks = page.locator(
+			'.sidebar-nav .app-sub-sidebar a.section-link'
+		);
+		await expect(tocLinks).toHaveText([
+			'Previewing the documentation',
+			'Topics'
+		]);
+		await expect(tocLinks.first()).toHaveAttribute(
+			'href',
+			/#\/for-developers\/index\?id=previewing-the-documentation$/
+		);
+
+		await tocLinks.first().click();
+		await expect(page).toHaveURL(/id=previewing-the-documentation$/);
 	});
 
 	test('searches documentation content with the search plugin', async ({
@@ -191,7 +291,7 @@ test.describe('Docsify documentation site', () => {
 		await expect(image).toBeVisible();
 	});
 
-	test('shows previous and next pagination links across sidebar chapters', async ({
+	test('labels cross-chapter pagination with the destination audience', async ({
 		page
 	}) => {
 		await page.goto('/#/for-users/index');
@@ -199,19 +299,19 @@ test.describe('Docsify documentation site', () => {
 			'For Users'
 		);
 
-		const previousLink = page.locator('.pagination-item--previous a');
-		const nextLink = page.locator('.pagination-item--next a');
-		await expect(previousLink).toHaveAttribute('href', '#/');
-		await expect(previousLink).toContainText('PREVIOUS');
-		await expect(previousLink).toContainText('Home');
-		await expect(nextLink).toHaveAttribute(
+		const firstNext = page.locator('.pagination-item--next a');
+		await expect(page.locator('.pagination-item--previous a')).toHaveCount(
+			0
+		);
+		await expect(firstNext).toHaveAttribute(
 			'href',
 			'#/for-users/compendium-i18n-prototype'
 		);
-		await expect(nextLink).toContainText('NEXT');
-		await expect(nextLink).toContainText('Compendium i18n prototype');
+		await expect(firstNext).toContainText('NEXT');
+		await expect(firstNext).toContainText('Compendium i18n prototype');
+		expect(await paginationPrefix(firstNext)).toContain('For Users');
 
-		await nextLink.click();
+		await firstNext.click();
 		await expect(page.locator('.markdown-section h1')).toHaveText(
 			'Compendium i18n prototype'
 		);
@@ -229,12 +329,18 @@ test.describe('Docsify documentation site', () => {
 		);
 		await expect(previousOnUserTopicPage).toContainText('PREVIOUS');
 		await expect(previousOnUserTopicPage).toContainText('Overview');
+		expect(await paginationPrefix(previousOnUserTopicPage)).toContain(
+			'For Users'
+		);
 		await expect(nextOnUserTopicPage).toHaveAttribute(
 			'href',
 			'#/for-developers/index'
 		);
 		await expect(nextOnUserTopicPage).toContainText('NEXT');
 		await expect(nextOnUserTopicPage).toContainText('Overview');
+		expect(await paginationPrefix(nextOnUserTopicPage)).toContain(
+			'For Developers'
+		);
 
 		await nextOnUserTopicPage.click();
 		await expect(page.locator('.markdown-section h1')).toHaveText(
@@ -252,6 +358,9 @@ test.describe('Docsify documentation site', () => {
 		await expect(previousOnDeveloperPage).toContainText('PREVIOUS');
 		await expect(previousOnDeveloperPage).toContainText(
 			'Compendium i18n prototype'
+		);
+		expect(await paginationPrefix(previousOnDeveloperPage)).toContain(
+			'For Users'
 		);
 	});
 

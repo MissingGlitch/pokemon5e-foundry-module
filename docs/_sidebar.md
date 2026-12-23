@@ -1,5 +1,3 @@
-- [Home](/)
-
 - For Users
 
     - [Overview](/for-users/index.md)

@@ -22,17 +22,34 @@
 			rel="stylesheet"
 			href="https://cdn.jsdelivr.net/npm/docsify@5/dist/themes/addons/core-dark.min.css"
 		/>
+
+		<style>
+			.pagination-item--previous a[href^='#/for-users/']::before,
+			.pagination-item--next a[href^='#/for-users/']::before {
+				content: 'For Users · ';
+			}
+
+			.pagination-item--previous a[href^='#/for-developers/']::before,
+			.pagination-item--next a[href^='#/for-developers/']::before {
+				content: 'For Developers · ';
+			}
+		</style>
 	</head>
-	<body class="loading">
+	<body
+		class="loading sidebar-toggle-chevron sidebar-chevron-left sidebar-group-underline"
+	>
 		<div id="app"></div>
 
 		<script>
 			window.$docsify = {
 				name: 'Pokémon 5e Module',
+				logo: 'https://github.com/user-attachments/assets/a0396fd5-6e85-4083-82c9-a127b16dfbba',
+				repo: 'https://github.com/MissingGlitch/pokemon5e-foundry-module',
 				homepage: 'index.md',
 				loadSidebar: true,
 				subMaxLevel: 2,
 				relativePath: true,
+				collapsibleSidebarGroups: true,
 				search: 'auto',
 				pagination: {
 					crossChapter: true
