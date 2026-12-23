@@ -9,6 +9,7 @@
 - A clear workflow for unit, DOM, browser, and end-to-end tests, including failure handling, is still needed.
 - The compendium i18n prototype is complete (15/15 OpenSpec tasks) and archived without spec sync; the formal implementation has not started. Results 1–11 trace the path from Babele-style `_getDocuments` translation to Route 1 post-startup repair and Route A pre-seeding `game.data.packs[].index` before `setupGame`. Route A passed clean-load (3.7) and `en`→`es` reload (3.8) verification on 14.371 at five-Actor scale with no errors, no stale values, and persisted pack SST hash unchanged; task 3.9 has 42/42 unit tests and focused lint/format clean.
 - Live i18n memory: [CURRENT.memory.md](./memories/compendium-i18n/CURRENT.memory.md). Frozen prototype evidence (results, originals, `_getDocuments` evidence, macro history): [compendium-i18n/prototype/](./memories/compendium-i18n/prototype/). Latest runtime summary: [result-11.md](./memories/compendium-i18n/prototype/tests-history/result-11.md); automated validation: [validation-3.9.md](./memories/compendium-i18n/prototype/tests-history/validation-3.9.md).
+- Docsify site (`docs/`, `docs:serve` via `tools/serve-docs.mjs`) and `generate-docs`/`verify-docs` skills exist under OpenSpec change `project-docs`; the first topic (`compendium-i18n-prototype`) is documented and verified clean in `docs-verification-results/compendium-i18n-prototype-2.md`.
 
 ## Important Decisions
 
@@ -33,4 +34,4 @@
 - Continue the planned learning about AI-assisted development and related development practices.
 - Continue i18n work beyond the prototype (import metadata, semantic catalog, legacy pack migration) separately when planned; see the detailed i18n memories.
 
-Last updated: 2026-12-20
+Last updated: 2026-12-22
