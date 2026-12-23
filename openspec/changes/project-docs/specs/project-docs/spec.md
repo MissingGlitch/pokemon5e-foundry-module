@@ -23,7 +23,7 @@ The repository SHALL provide a `docs/` directory that renders as a documentation
 
 ### Requirement: Branded Docsify navigation chrome
 
-The documentation site SHALL brand and customize the Docsify shell with its built-in options and theme classes: a GitHub repository corner, the Pokémon 5e logo from the repository README, a site title that links to the homepage, no explicit Home entry in the sidebar, chevron sidebar controls and page/group chevrons with collapsible groups, underlined sidebar group headings, and pagination labels that identify the destination audience section.
+The documentation site SHALL brand and customize the Docsify shell with its built-in options and theme classes: a GitHub repository corner, the Pokémon 5e logo from the repository README, a site title that links to the homepage, no explicit Home entry in the sidebar, chevron sidebar controls and page/group chevrons with collapsible groups, underlined sidebar group headings, and destination-based pagination category labels displayed below each previous/next title without a separator dot, one point smaller than the PREVIOUS/NEXT text, and using the existing gray tone of their corresponding side, identifying the destination audience section.
 
 #### Scenario: Sidebar chevrons and collapsible groups
 
@@ -43,7 +43,8 @@ The documentation site SHALL brand and customize the Docsify shell with its buil
 #### Scenario: Audience-identifying pagination
 
 - **WHEN** pagination renders previous or next links
-- **THEN** each label identifies whether the linked page belongs to `for-users/` or `for-developers/`, including when navigation crosses between sections
+- **THEN** each category label appears below its title, has no separator dot, is one point smaller than the `PREVIOUS`/`NEXT` text, and uses the existing gray tone of its corresponding previous or next side
+- **AND** the label identifies whether the linked page belongs to `for-users/` or `for-developers/`, including when navigation crosses between sections
 
 ### Requirement: Automated preview verification
 
