@@ -8,15 +8,58 @@ import { expect, test } from '@playwright/test';
 const docsBaseURL = 'http://127.0.0.1:4173';
 
 /**
- * Reads the generated `::before` content from a pagination link.
+ * Reads computed category placement and corresponding label styles from a
+ * pagination link.
  *
  * @param {import('@playwright/test').Locator} link - Pagination link to inspect.
- * @returns {Promise<string>} Computed pseudo-element content value.
+ * @returns {Promise<{beforeContent: string, content: string, display: string, fontSize: number, color: string, opacity: string, labelFontSize: number | null, labelColor: string | null, labelOpacity: string | null}>} Computed pagination category details.
  */
-async function paginationPrefix(link) {
-	return link.evaluate(
-		(element) => getComputedStyle(element, '::before').content
-	);
+async function paginationCategory(link) {
+	return link.evaluate((element) => {
+		const before = getComputedStyle(element, '::before');
+		const after = getComputedStyle(element, '::after');
+		const label = Array.from(element.querySelectorAll('*')).find((child) =>
+			/^(PREVIOUS|NEXT)$/.test(child.textContent.trim())
+		);
+		const labelStyle = label ? getComputedStyle(label) : null;
+
+		return {
+			beforeContent: before.content,
+			content: after.content,
+			display: after.display,
+			fontSize: Number.parseFloat(after.fontSize),
+			color: after.color,
+			opacity: after.opacity,
+			labelFontSize: labelStyle
+				? Number.parseFloat(labelStyle.fontSize)
+				: null,
+			labelColor: labelStyle ? labelStyle.color : null,
+			labelOpacity: labelStyle ? labelStyle.opacity : null
+		};
+	});
+}
+
+/**
+ * Asserts that a pagination link displays the expected audience category below
+ * its title, one point smaller than the label and in the label's gray tone.
+ *
+ * @param {import('@playwright/test').Locator} link - Pagination link to inspect.
+ * @param {string} expectedCategory - Expected destination audience label.
+ * @returns {Promise<void>} Resolves when all category checks pass.
+ */
+async function expectPaginationCategory(link, expectedCategory) {
+	const category = await paginationCategory(link);
+	expect(category.beforeContent).toBe('none');
+	expect(category.content).toBe(`"${expectedCategory}"`);
+	expect(category.display).toBe('block');
+	expect(category.labelFontSize).not.toBeNull();
+	expect(category.labelColor).not.toBeNull();
+	expect(category.labelOpacity).not.toBeNull();
+	expect(
+		Math.abs(category.fontSize - (category.labelFontSize - 4 / 3))
+	).toBeLessThan(0.05);
+	expect(category.color).toBe(category.labelColor);
+	expect(category.opacity).toBe(category.labelOpacity);
 }
 
 test.use({
@@ -309,7 +352,7 @@ test.describe('Docsify documentation site', () => {
 		);
 		await expect(firstNext).toContainText('NEXT');
 		await expect(firstNext).toContainText('Compendium i18n prototype');
-		expect(await paginationPrefix(firstNext)).toContain('For Users');
+		await expectPaginationCategory(firstNext, 'For Users');
 
 		await firstNext.click();
 		await expect(page.locator('.markdown-section h1')).toHaveText(
@@ -329,18 +372,14 @@ test.describe('Docsify documentation site', () => {
 		);
 		await expect(previousOnUserTopicPage).toContainText('PREVIOUS');
 		await expect(previousOnUserTopicPage).toContainText('Overview');
-		expect(await paginationPrefix(previousOnUserTopicPage)).toContain(
-			'For Users'
-		);
+		await expectPaginationCategory(previousOnUserTopicPage, 'For Users');
 		await expect(nextOnUserTopicPage).toHaveAttribute(
 			'href',
 			'#/for-developers/index'
 		);
 		await expect(nextOnUserTopicPage).toContainText('NEXT');
 		await expect(nextOnUserTopicPage).toContainText('Overview');
-		expect(await paginationPrefix(nextOnUserTopicPage)).toContain(
-			'For Developers'
-		);
+		await expectPaginationCategory(nextOnUserTopicPage, 'For Developers');
 
 		await nextOnUserTopicPage.click();
 		await expect(page.locator('.markdown-section h1')).toHaveText(
@@ -359,9 +398,7 @@ test.describe('Docsify documentation site', () => {
 		await expect(previousOnDeveloperPage).toContainText(
 			'Compendium i18n prototype'
 		);
-		expect(await paginationPrefix(previousOnDeveloperPage)).toContain(
-			'For Users'
-		);
+		await expectPaginationCategory(previousOnDeveloperPage, 'For Users');
 	});
 
 	test('resolves relative Markdown links from nested pages', async ({

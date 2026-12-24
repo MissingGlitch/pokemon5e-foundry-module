@@ -24,14 +24,33 @@
 		/>
 
 		<style>
-			.pagination-item--previous a[href^='#/for-users/']::before,
-			.pagination-item--next a[href^='#/for-users/']::before {
-				content: 'For Users · ';
+			.pagination-item--previous a[href^='#/for-users/']::after,
+			.pagination-item--next a[href^='#/for-users/']::after {
+				content: 'For Users';
 			}
 
-			.pagination-item--previous a[href^='#/for-developers/']::before,
-			.pagination-item--next a[href^='#/for-developers/']::before {
-				content: 'For Developers · ';
+			.pagination-item--previous a[href^='#/for-developers/']::after,
+			.pagination-item--next a[href^='#/for-developers/']::after {
+				content: 'For Developers';
+			}
+
+			.pagination-item--previous a[href^='#/for-users/']::after,
+			.pagination-item--next a[href^='#/for-users/']::after,
+			.pagination-item--previous a[href^='#/for-developers/']::after,
+			.pagination-item--next a[href^='#/for-developers/']::after {
+				display: block;
+				color: inherit;
+				font-size: calc(0.8em - 1pt);
+			}
+
+			.pagination-item--previous a[href^='#/for-users/']::after,
+			.pagination-item--previous a[href^='#/for-developers/']::after {
+				opacity: 0.3;
+			}
+
+			.pagination-item--next a[href^='#/for-users/']::after,
+			.pagination-item--next a[href^='#/for-developers/']::after {
+				opacity: 0.6;
 			}
 		</style>
 	</head>
