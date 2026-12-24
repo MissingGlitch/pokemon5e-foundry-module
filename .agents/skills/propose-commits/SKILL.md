@@ -27,7 +27,7 @@ Omit `(<scope>)` only when the scope rules below say to omit it.
 
 - Always include a body explaining reason and impact, including previous versus new behavior when relevant.
 - Keep the whole title, prefix included, within 72 characters. Use imperative present tense, lowercase description after the prefix except proper nouns and acronyms, and no final period.
-- Separate title/body and body/footer with exactly one blank line. Do not put blank lines inside the body; single line breaks between sentences are fine, and body lines need not be hard-wrapped to the title limit. Keep the body itself at 500 characters or fewer (title and footer are not counted); if it would exceed that, condense it or split concerns instead of expanding it.
+- Separate title/body and body/footer with exactly one blank line. Never wrap the body for length: a line break is allowed only at a sentence boundary (immediately after a period) when it improves readability, never mid-sentence. Keep the body itself at 500 characters or fewer (title and footer are not counted); if it would exceed that, condense it or split concerns instead of expanding it.
 - When a title or body references a skill, use its kebab-case id (the frontmatter `name`, e.g. `use-deepwiki`, `foundry-lead-notes`, `propose-commits`), never its display name, and always pair it with the word `skill` so readers who do not know the ids can tell what it is: at least once in the title and at least once in the body. Later body mentions may drop the word `skill`.
 - Add a footer only when requested, supplied as a reference, or required for a breaking change. For breaking changes, put `!` before the colon (`feat(scope)!:`) and add a `BREAKING CHANGE:` footer.
 
@@ -122,6 +122,28 @@ Apply-stage commits that contain only checkbox changes in `openspec/changes/<nam
 
 Commits from the apply or verify stages describe the real work and keep their normal type and scope (for example `feat(i18n): ...`); include the change name in the title or body for traceability.
 
+## Selected Commit Script
+
+After the user selects one or more proposals, write the executable commands to `commits.sh` at the repository root (`pokemon5e-foundry-module/`), overwriting any existing file — never append or accumulate. The file is gitignored and is never committed.
+
+Script rules:
+
+- Start with `set -euo pipefail` and `cd "$(dirname "$0")"` so it runs correctly from the repo root regardless of the caller's directory.
+- Emit one block per selected commit, in proposal order. Each block stages only that commit's files, then commits:
+
+```sh
+git add -- "path/one" "path/two"
+git commit -F - <<'EOF'
+<type>(<scope>): <title>
+
+<body>
+EOF
+```
+
+- Derive each commit's file list from the inspected diff; stage exact paths only, never `git add -A`/`git add .`, so unrelated pending changes stay out.
+- Quote every path; never emit commands for commits the user did not select.
+- Tell the user the file is ready and how to run it: `pnpm run commits:show` to review it in the console, `pnpm run commits:run` to execute all commits in order, and `pnpm run commits:clean` to delete it afterwards. Never execute the script yourself.
+
 ## Response
 
-Provide exactly three valid alternatives in a plaintext code block. Precede them with a comparison table (one row per commit part—type, scope, title, body, footer—and one column per alternative). Explain each alternative's type, scope, title, body, and footer individually, then recommend the best fit briefly.
+Provide exactly three valid alternatives in a plaintext code block. Precede them with a comparison table (one row per commit part—type, scope, title, body, footer—and one column per alternative). Explain each alternative's type, scope, title, body, and footer individually, then recommend the best fit briefly. After the user selects, follow the Selected Commit Script section.

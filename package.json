@@ -58,6 +58,9 @@
 		"check:openspec-version": "node .agents/scripts/check-openspec-version.mjs",
 		"check:openspec-version:force": "node .agents/scripts/check-openspec-version.mjs --force",
 		"task-progress": "node .agents/scripts/task-progress.mjs",
+		"commits:show": "cat commits.sh",
+		"commits:run": "sh commits.sh",
+		"commits:clean": "rm -f commits.sh",
 		"build:packs": "node tools/build-packs.mjs",
 		"build": "pnpm run build:packs && pnpm run check:manifest",
 		"ci": "pnpm run format && pnpm run lint && pnpm run test:unit && pnpm run build"

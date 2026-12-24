@@ -8,6 +8,7 @@ node_modules
 test-reports
 pending-work.md
 how-to-build-a-release.md
+commits.sh
 .agents/openspec-version-state.json
 
 # * Recommended folders and files to ignore in Git, Node, Windows, Linux, and MacOS
