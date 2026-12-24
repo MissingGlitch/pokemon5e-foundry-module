@@ -60,7 +60,7 @@
 ## Terminal Commands
 
 - The user runs MSYS2 with Zsh (with Oh My Zsh and Powerlevel10k). Always tailor any terminal command or instruction given to the user to that environment: use MSYS2/Zsh-compatible (POSIX-style) syntax and paths, and avoid PowerShell- or `cmd.exe`-specific syntax unless a documented project rule explicitly requires it.
-- Before running an ad-hoc terminal command for a simple read, filter, or inspection task, prefer safe, fixed-purpose commands over inline code interpreters (`node -e`, `perl -e`, `python -c`, `ruby -e`, shell `-c`/`eval`, arbitrary `awk`/`sed` programs); follow the [Safe shell commands skill](.agents/skills/safe-shell-commands/SKILL.md). This matters especially for commands the user may approve with "always allow".
+- Before running any ad-hoc terminal command for a simple read, filter, or inspection task, load and follow the [Safe shell commands skill](.agents/skills/safe-shell-commands/SKILL.md). Do not use inline `awk`/`sed` or code interpreters (`node -e`, `node -p`, `perl -e`, `python -c`, `ruby -e`, `php -r`, shell `-c`/`eval`) for those tasks, and never substitute one interpreter for another; use fixed-purpose commands such as `cut`, `sort`, `uniq`, `grep`, `head`, or `jq` instead. This applies to every ad-hoc shell pipeline, even simple-looking counts or group-by summaries, and matters especially for commands the user may approve with "always allow". If no installed fixed-purpose command can do the task, stop, explain the situation and the command you would need, and wait for the human's explicit approval before running it.
 
 ## Agent Skills
 

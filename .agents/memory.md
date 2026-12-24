@@ -16,6 +16,7 @@
 - Only the final line records when this file was last updated. For detailed session history, consult GitHub commits.
 - Use JavaScript only, not TypeScript, and vanilla CSS without preprocessors.
 - Never open or inspect pack LevelDB databases directly; verify pack integrity by SHA-256 against a recorded baseline or ask the user to check in Foundry (`AGENTS.md`). LevelDB maintenance files changing on open is normal.
+- Never use inline `awk`/`sed` or code interpreters for ad-hoc shell reads, filters, or pipelines; load `safe-shell-commands` first and ask the human with an explanation if no fixed-purpose alternative exists.
 
 ## Lessons and Errors to Avoid
 
@@ -34,4 +35,4 @@
 - Continue the planned learning about AI-assisted development and related development practices.
 - Continue i18n work beyond the prototype (import metadata, semantic catalog, legacy pack migration) separately when planned; see the detailed i18n memories.
 
-Last updated: 2026-12-22
+Last updated: 2026-12-24

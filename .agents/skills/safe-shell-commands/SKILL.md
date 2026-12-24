@@ -1,23 +1,28 @@
 ---
 name: safe-shell-commands
-description: Prefer safe, fixed-purpose shell commands over inline interpreters that execute arbitrary code. Use before running node -e, node -p, perl -e, python -c, ruby -e, php -r, shell -c/eval, or arbitrary awk/sed programs for simple terminal tasks such as reading status, filtering JSON or text, or inspecting files, especially when commands may be approved with "always allow".
+description: MUST be loaded BEFORE running any ad-hoc shell command or pipeline for reading, filtering, or inspecting files, status, or output. Ban inline awk/sed and code interpreters (node -e, node -p, perl -e, python -c, ruby -e, php -r, shell -c/eval) when a fixed-purpose command can do the task; if none exists, stop, explain, and wait for explicit human approval. Applies especially to commands that may be approved with "always allow".
 ---
 
 # Safe shell commands
 
 Choose the narrowest command that can complete the terminal task, preferably a fixed-purpose tool or an existing CLI option. A command that executes arbitrary code supplied as an argument is risky to approve and must not replace a safe alternative.
 
+## Load before acting
+
+- Load this skill before composing any ad-hoc shell command, pipeline, or chain, even simple-looking reads, counts, or group-by summaries.
+- Never run an inline `awk`/`sed` program or code interpreter for these tasks; do not treat "simple" or "read-only" scripts as an exception.
+
 ## Before running a command
 
 1. Check whether the tool already has a concise mode or flag for the needed data (`--json`, `--quiet`, `--short`, `--porcelain`, `--stat`, `-m1`, etc.).
 2. Prefer a fixed-purpose command that performs only the intended operation (for example `openspec list --json`, `git status --short`, `grep`, `head`, `jq`).
 3. Keep commands direct and easy to allow-list. Do not wrap them in `sh -c`, `bash -c`, `zsh -c`, or `eval`.
-4. Do not replace one arbitrary-code interpreter with another. Avoid `node -e`, `node -p`, `perl -e`, `python -c`, `ruby -e`, `php -r`, and inline `awk`/`sed` programs that can execute commands when a fixed-purpose command can do the job.
-5. If no installed fixed-purpose tool can do it, report the exact official install command to the human instead of installing it yourself; ask before falling back to arbitrary code.
+4. Do not replace one arbitrary-code interpreter with another. Avoid `node -e`, `node -p`, `perl -e`, `python -c`, `ruby -e`, `php -r`, and inline `awk`/`sed` programs; use `cut`, `sort`, `uniq`, `grep`, `head`, and `jq` instead.
+5. If no installed fixed-purpose tool can do the task, stop, explain to the human the task, why no safe alternative works, and the exact command you would need, and wait for explicit approval before running any interpreter or inline `awk`/`sed`. Report the exact official install command for missing tools and do not install them yourself.
 
 ## Common substitutions
 
-- JSON extraction or filtering: use `jq` with a fixed filter instead of an interpreter script, or use the producing CLI's own compact flag/output.
+- JSON extraction or filtering: use `jq` with a fixed filter instead of an interpreter script, or the producing CLI's own compact flag/output.
 - Status summaries: use the tool's own CLI output (`openspec list --json`, `git status --short`) before parsing richer output.
 - First match or next line: use `grep -n -m1 -F -- '<text>' <file>` or `head -n 1` instead of a script.
 - Simple transformations: prefer `cut`, `sort`, `uniq`, `grep`, and `jq` instead of `awk`/`sed` programs.
