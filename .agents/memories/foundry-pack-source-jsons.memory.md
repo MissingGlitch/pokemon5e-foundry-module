@@ -33,7 +33,8 @@
     /^[a-zA-Z0-9]{16}$/
     ```
 
-  Hyphens, underscores, punctuation, spaces, slashes, and Unicode are invalid. `_id` may be `null` only before assignment or persistence; saved documents need a valid non-null ID.
+    Hyphens, underscores, punctuation, spaces, slashes, and Unicode are invalid. `_id` may be `null` only before assignment or persistence; saved documents need a valid non-null ID.
+
 - Foundry can generate IDs for some creation paths. For source JSON, prefer `foundry.utils.randomID(16)` or omit `_id` only when the target path is known to generate and retain one.
 - Conversion may cast a non-empty value to `string`, but `_validateType()` still rejects invalid IDs. Do not rely on casting or numeric IDs.
 - `_id` is unique within its collection and supports lookup and updates. It is distinct from `uuid`, the globally resolvable document location used by `fromUuid()` and `fromUuidSync()`. A world Actor with `_id` `"AbCd1234EfGh5678"` has base UUID `"Actor.AbCd1234EfGh5678"`; Foundry adds embedded or compendium context as applicable.

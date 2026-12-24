@@ -18,9 +18,9 @@ Sources:
   `journal-entry-page.mjs`, and `journal-entry-category.mjs`.
 - dnd5e:
   [`module/data/journal/`](https://github.com/foundryvtt/dnd5e/tree/release-6.1.2/module/data/journal).
-The real JournalEntry example examined for this memory is a historical example
-from Foundry 14.370 and dnd5e 6.0.6, with `text`, `image`, `pdf`, `rule`, and
-`video` pages.
+  The real JournalEntry example examined for this memory is a historical example
+  from Foundry 14.370 and dnd5e 6.0.6, with `text`, `image`, `pdf`, `rule`, and
+  `video` pages.
 
 ## General model
 
@@ -45,17 +45,17 @@ example:
 
 ## Top-level fields and metadata
 
-| Field | Purpose | Translation |
-|---|---|---|
-| `_id` | Unique technical ID / part of UUID | No |
-| `name` | Visible name | Yes; direct key |
-| `pages` | `JournalEntryPage[]` | Per page |
-| `categories` | `JournalEntryCategory[]` | Name yes |
-| `folder` | Folder ID or `null` | No |
-| `sort` | Numeric order | No |
-| `ownership` | Permissions | No |
-| `flags` | Metadata | No by default |
-| `_stats` | Version, timestamps, and provenance | No |
+| Field        | Purpose                             | Translation     |
+| ------------ | ----------------------------------- | --------------- |
+| `_id`        | Unique technical ID / part of UUID  | No              |
+| `name`       | Visible name                        | Yes; direct key |
+| `pages`      | `JournalEntryPage[]`                | Per page        |
+| `categories` | `JournalEntryCategory[]`            | Name yes        |
+| `folder`     | Folder ID or `null`                 | No              |
+| `sort`       | Numeric order                       | No              |
+| `ownership`  | Permissions                         | No              |
+| `flags`      | Metadata                            | No by default   |
+| `_stats`     | Version, timestamps, and provenance | No              |
 
 The name must contain the key and must never be duplicated in flags. `folder`
 does not contain the folder name. `_stats` may include `coreVersion`,
@@ -227,14 +227,14 @@ Representative schema:
 	"name": "POKEMON5E.I18nTest.Journals.Page01.Name",
 	"type": "text",
 	"system": {},
-	"title": {"show": true, "level": 1},
-	"image": {"caption": ""},
-	"text": {"format": 1, "content": ""},
-	"video": {"controls": true, "volume": 0.5},
+	"title": { "show": true, "level": 1 },
+	"image": { "caption": "" },
+	"text": { "format": 1, "content": "" },
+	"video": { "controls": true, "volume": 0.5 },
 	"src": null,
 	"category": null,
 	"sort": 100000,
-	"ownership": {"default": -1},
+	"ownership": { "default": -1 },
 	"flags": {},
 	"_stats": {}
 }

@@ -10,10 +10,10 @@ Primary sources:
 - Official [Foundry v14 — `ItemData`](https://foundryvtt.com/api/v14/interfaces/foundry.documents.types.ItemData.html) API.
 - Official [Foundry v14 — `BaseItem`](https://foundryvtt.com/api/v14/classes/foundry.documents.BaseItem.html) API.
 - dnd5e code [`release-6.1.2`](https://github.com/foundryvtt/dnd5e/tree/release-6.1.2).
-The project item examples examined for this memory — `pokedex`, `poke-ball`,
-`pokemon-type`, `pokemon-ability`, and `pokemon-move` — are historical examples
-from Foundry **14.370** and dnd5e **6.0.6**; they are not used as the definition
-of the current schema.
+  The project item examples examined for this memory — `pokedex`, `poke-ball`,
+  `pokemon-type`, `pokemon-ability`, and `pokemon-move` — are historical examples
+  from Foundry **14.370** and dnd5e **6.0.6**; they are not used as the definition
+  of the current schema.
 
 ## General model
 
@@ -41,19 +41,19 @@ changes according to `type`.
 
 ## Top-level fields and metadata
 
-| Field | Type | Purpose |
-|---|---|---|
-| `_id` | `string` | Unique document identifier |
-| `name` | `string` | Visible name |
-| `type` | `string` | dnd5e subtype of the Item |
-| `img` | `string` | Image path |
-| `system` | `object` | dnd5e-specific data |
-| `effects` | `array` | Embedded Active Effects |
-| `folder` | `string \| null` | Folder ID |
-| `sort` | `number` | Order within the folder |
-| `ownership` | `object` | Permissions |
-| `flags` | `object` | Additional metadata |
-| `_stats` | `object` | Foundry technical metadata |
+| Field       | Type             | Purpose                    |
+| ----------- | ---------------- | -------------------------- |
+| `_id`       | `string`         | Unique document identifier |
+| `name`      | `string`         | Visible name               |
+| `type`      | `string`         | dnd5e subtype of the Item  |
+| `img`       | `string`         | Image path                 |
+| `system`    | `object`         | dnd5e-specific data        |
+| `effects`   | `array`          | Embedded Active Effects    |
+| `folder`    | `string \| null` | Folder ID                  |
+| `sort`      | `number`         | Order within the folder    |
+| `ownership` | `object`         | Permissions                |
+| `flags`     | `object`         | Additional metadata        |
+| `_stats`    | `object`         | Foundry technical metadata |
 
 ### Identity and presentation
 

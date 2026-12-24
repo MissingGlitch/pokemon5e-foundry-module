@@ -13,11 +13,11 @@ Sources:
   [`PrototypeToken`](https://foundryvtt.com/api/v14/classes/foundry.data.PrototypeToken.html).
 - dnd5e models in
   [`module/data/actor/`](https://github.com/foundryvtt/dnd5e/tree/release-6.1.2/module/data/actor).
-The three local Actor examples examined for this memory (Charizard, Magikarp,
-and Pikachu) are `npc` documents exported with Foundry 14.370 and dnd5e 6.0.6;
-they are historical examples.
-This memory distinguishes the core schema, dnd5e models, derived values,
-embedded documents, and translatable text for the versions indicated above.
+  The three local Actor examples examined for this memory (Charizard, Magikarp,
+  and Pikachu) are `npc` documents exported with Foundry 14.370 and dnd5e 6.0.6;
+  they are historical examples.
+  This memory distinguishes the core schema, dnd5e models, derived values,
+  embedded documents, and translatable text for the versions indicated above.
 
 ## General model
 
@@ -48,21 +48,21 @@ are fields of the top-level document. Representative minimal example:
 
 ## Top-level fields and metadata
 
-| Field            | Type/use                                                               | Translation                        |
-| ---------------- | ---------------------------------------------------------------------- | --------------------------------- |
-| `_id`            | Unique technical ID; may form part of the UUID                          | No                                |
-| `name`           | Visible name                                                           | Yes; contains the key directly     |
-| `type`           | `character`, `encounter`, `faction`, `group`, `npc`, or `vehicle`       | No                                |
-| `img`            | Image path/URL                                                         | No                                |
-| `system`         | dnd5e subtype model                                                    | Selective                         |
-| `prototypeToken` | Future token configuration                                             | `name` only                       |
-| `items`          | Embedded Items                                                         | Recursive according to Item       |
-| `effects`        | Embedded Active Effects                                                | Visible text only                 |
-| `folder`         | Folder ID or `null`                                                    | No                                |
-| `sort`           | Numeric order                                                          | No                                |
-| `ownership`      | Permissions; usual levels 0–3                                          | No                                |
-| `flags`          | System/module metadata                                                 | No by default                     |
-| `_stats`         | Versions, timestamps, and provenance                                   | No                                |
+| Field            | Type/use                                                          | Translation                    |
+| ---------------- | ----------------------------------------------------------------- | ------------------------------ |
+| `_id`            | Unique technical ID; may form part of the UUID                    | No                             |
+| `name`           | Visible name                                                      | Yes; contains the key directly |
+| `type`           | `character`, `encounter`, `faction`, `group`, `npc`, or `vehicle` | No                             |
+| `img`            | Image path/URL                                                    | No                             |
+| `system`         | dnd5e subtype model                                               | Selective                      |
+| `prototypeToken` | Future token configuration                                        | `name` only                    |
+| `items`          | Embedded Items                                                    | Recursive according to Item    |
+| `effects`        | Embedded Active Effects                                           | Visible text only              |
+| `folder`         | Folder ID or `null`                                               | No                             |
+| `sort`           | Numeric order                                                     | No                             |
+| `ownership`      | Permissions; usual levels 0–3                                     | No                             |
+| `flags`          | System/module metadata                                            | No by default                  |
+| `_stats`         | Versions, timestamps, and provenance                              | No                             |
 
 Example of the project name and metadata:
 
@@ -172,21 +172,21 @@ or derived values; they are not translatable text.
 
 ### `system.attributes`
 
-| Field           | Content                                                                                                     |
-| --------------- | ----------------------------------------------------------------------------------------------------------- |
+| Field           | Content                                                                                                        |
+| --------------- | -------------------------------------------------------------------------------------------------------------- |
 | `ac`            | AC calculation: `calcs`, `flat`, `formulas`, `override`, `armor`, `shield`, `cover`; numbers, formulas, or IDs |
-| `hp`            | `value`, `max`, `temp`, `tempmax`, `formula`, and derived values such as `bloodied`                        |
-| `init`          | Ability and initiative configuration                                                                       |
-| `movement`      | Speeds, `units`, `hover`, and ignored difficult terrain                                                    |
-| `attunement`    | `max` and `value`                                                                                           |
-| `senses`        | Vision ranges, `units`, and `special`                                                                      |
-| `spell`         | Level, ability, attack, DC, and modifier                                                                   |
-| `exhaustion`    | Numeric level                                                                                               |
-| `concentration` | Ability, roll, and `limit`                                                                                  |
-| `loyalty`       | Value or loyalty map                                                                                        |
-| `hd`            | Expended hit dice                                                                                           |
-| `death`         | `success`/`failure` counters and roll                                                                       |
-| `price`         | `value` and denomination (`gp`, etc.)                                                                      |
+| `hp`            | `value`, `max`, `temp`, `tempmax`, `formula`, and derived values such as `bloodied`                            |
+| `init`          | Ability and initiative configuration                                                                           |
+| `movement`      | Speeds, `units`, `hover`, and ignored difficult terrain                                                        |
+| `attunement`    | `max` and `value`                                                                                              |
+| `senses`        | Vision ranges, `units`, and `special`                                                                          |
+| `spell`         | Level, ability, attack, DC, and modifier                                                                       |
+| `exhaustion`    | Numeric level                                                                                                  |
+| `concentration` | Ability, roll, and `limit`                                                                                     |
+| `loyalty`       | Value or loyalty map                                                                                           |
+| `hd`            | Expended hit dice                                                                                              |
+| `death`         | `success`/`failure` counters and roll                                                                          |
+| `price`         | `value` and denomination (`gp`, etc.)                                                                          |
 
 Everything is configuration, a number, an ID, or a formula except
 `attributes.senses.special`, which may contain free text and is translatable.
