@@ -1,0 +1,14 @@
+# Third-party reference material for agents (includes boilerplate)
+.agents/skills/foundry-lead-notes/
+
+# Frozen prototype evidence and raw macro-history records
+.agents/memories/compendium-i18n/prototype/
+
+# Legacy code excluded from formatting
+esmodules/
+
+# Handlebars templates: Glimmer parser fails on Foundry patterns
+**/*.hbs
+
+# Generated lockfile
+pnpm-lock.yaml
